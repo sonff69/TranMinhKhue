@@ -1,0 +1,4219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — [Họ và tên] | [Ngành học]</title>
+  <meta name="description" content="Mẫu Digital Portfolio học phần Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo — [Họ và tên] ([MSSV]), [Ngành học], [Tên trường]." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Mali:ital,wght@0,500;0,600;0,700;1,500&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — Dreamy Sky-Blue, Butter Cream & Scalloped Kraft Scrapbook
+       ===================================================================== */
+    :root {
+      /* Primitive Palette */
+      --sky-50: #F0F8FF;
+      --sky-100: #DCEFFD;
+      --sky-200: #B9DFFA;
+      --sky-300: #8BC4F5;
+      --sky-400: #5DA4E8;
+      --cobalt-500: #2E6CB8;
+      --cobalt-600: #23579C;
+      --cobalt-700: #1B447D;
+      --navy-800: #1D314F;
+      --navy-900: #142238;
+
+      --cream-50: #FFFDF7;
+      --cream-100: #FFF8DF;
+      --cream-200: #FCEBA2;
+      --cream-300: #F6DC74;
+
+      --kraft-100: #E9D2B8;
+      --kraft-200: #D8B792;
+      --kraft-300: #C8A075;
+      --kraft-400: #AE8254;
+      --kraft-500: #8C633B;
+
+      --sage-100: #E2F2E6;
+      --sage-500: #3E8E63;
+      --rose-100: #FDE7EC;
+      --rose-200: #F8C2D4;
+      --rose-300: #F5A3BE;
+      --rose-500: #D45873;
+      --periwinkle: #8FB4F5;
+      --amber-100: #FFF1D6;
+      --amber-600: #B86E14;
+
+      /* Semantic Tokens */
+      --bg-card: var(--cream-50);
+      --bg-cobalt: var(--cobalt-600);
+      --bg-kraft: var(--kraft-300);
+      --text-main: var(--navy-800);
+      --text-muted: #4B5F7A;
+      --text-on-dark: #FFFDF7;
+      --border-soft: rgba(35, 87, 156, 0.16);
+      --border-dashed: rgba(255, 253, 247, 0.55);
+
+      /* Typography (Full Vietnamese Diacritics Support) */
+      --font-script: 'Pacifico', 'Baloo 2', cursive;
+      --font-display: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+      --font-hand: 'Mali', 'Be Vietnam Pro', sans-serif;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Shadows & Radii */
+      --shadow-sticker: 0 8px 24px rgba(27, 68, 125, 0.14), 0 2px 6px rgba(27, 68, 125, 0.08);
+      --shadow-float: 0 18px 40px rgba(27, 68, 125, 0.18), 0 4px 10px rgba(27, 68, 125, 0.09);
+      --shadow-polaroid: 0 14px 28px rgba(27, 68, 125, 0.2), 0 3px 8px rgba(0, 0, 0, 0.08);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      line-height: 1.72;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: #C7E3FA;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 250, 214, 0.35), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(139, 196, 245, 0.28), transparent 40%),
+        url('back.jpg');
+      background-size: auto, auto, cover;
+      background-position: center, center, center top;
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Ambient floating star layer */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-sparkle {
+      position: absolute;
+      opacity: 0.55;
+      animation: twinkleFloat var(--dur, 7s) ease-in-out infinite var(--delay, 0s);
+      filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.8));
+    }
+    @keyframes twinkleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-16px) rotate(12deg) scale(1.12); opacity: 0.85; }
+    }
+
+    /* Confetti burst stars on interactive clicks */
+    .burst-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      will-change: transform, opacity;
+      animation: burstOut 760ms var(--ease-smooth) forwards;
+    }
+    @keyframes burstOut {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot)); opacity: 0; }
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--cobalt-600);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    a:hover { color: var(--cobalt-700); }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Focus rings for accessibility */
+    :focus-visible {
+      outline: 3px solid var(--cobalt-500);
+      outline-offset: 3px;
+    }
+
+    /* Reading progress strip */
+    .progress-ribbon {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cobalt-500), var(--cream-300), var(--sky-400));
+      z-index: 200;
+      transition: width 0.12s linear;
+    }
+
+    /* =====================================================================
+       NAVIGATION BAR (Separate Tabs + Projects Submenu)
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 12px;
+      z-index: 500;
+      max-width: 1180px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .nav-shell {
+      position: relative;
+      z-index: 510;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 253, 247, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 3px solid #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 8px 14px 8px 18px;
+      box-shadow: var(--shadow-sticker);
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--cobalt-700);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--sky-300);
+      box-shadow: 0 3px 10px rgba(35, 87, 156, 0.22);
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .brand-pill:hover .brand-avatar { transform: rotate(-8deg) scale(1.08); }
+    .brand-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-item { position: relative; }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy-800);
+      transition: all 0.28s var(--ease-spring);
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--sky-100);
+      color: var(--cobalt-700);
+      transform: translateY(-2px);
+    }
+    .nav-btn.is-active {
+      background: linear-gradient(135deg, var(--cobalt-500), var(--cobalt-700));
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(35, 87, 156, 0.32);
+    }
+    .nav-chevron {
+      font-size: 0.72rem;
+      transition: transform 0.25s ease;
+    }
+    .nav-item.open .nav-chevron,
+    .nav-item:hover .nav-chevron { transform: rotate(180deg); }
+
+    /* Projects Submenu Dropdown */
+    .submenu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(8px) scale(0.96);
+      width: 310px;
+      background: var(--cream-50);
+      border: 3px solid #FFFFFF;
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.26s var(--ease-spring);
+      list-style: none;
+      z-index: 220;
+    }
+    .nav-item.has-sub:hover .submenu,
+    .nav-item.has-sub:focus-within .submenu,
+    .nav-item.has-sub.open .submenu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .submenu::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 0;
+      right: 0;
+      height: 16px;
+    }
+    .sub-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      text-align: left;
+      color: var(--navy-800);
+      transition: all 0.2s var(--ease-spring);
+    }
+    .sub-link:hover {
+      background: var(--sky-100);
+      transform: translateX(4px);
+    }
+    .sub-link.is-active {
+      background: var(--cream-200);
+      color: var(--cobalt-700);
+      font-weight: 700;
+    }
+    .sub-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--cobalt-600);
+      color: #FFFDF7;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .sub-text strong {
+      display: block;
+      font-size: 0.86rem;
+      line-height: 1.25;
+      color: var(--navy-800);
+    }
+    .sub-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    /* Mobile burger */
+    .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--sky-100);
+      color: var(--cobalt-700);
+      font-size: 1.25rem;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s var(--ease-spring);
+    }
+    .mobile-toggle:active { transform: scale(0.92); }
+
+    /* =====================================================================
+       MAIN STAGE & TAB PAGE TRANSITIONS
+       ===================================================================== */
+    .page-stage {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+      min-height: calc(100dvh - 200px);
+    }
+
+    .tab-page {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.992);
+    }
+    .tab-page.is-active {
+      display: block;
+      animation: pageEnter 0.52s var(--ease-spring) forwards;
+    }
+    @keyframes pageEnter {
+      0% { opacity: 0; transform: translateY(20px) scale(0.988); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Scroll reveal inside active tab */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s var(--ease-smooth), transform 0.65s var(--ease-spring);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       SIGNATURE SCRAPBOOK SURFACES (Kraft Scallop, Cobalt Ticket, Cream Card)
+       ===================================================================== */
+    .kraft-banner {
+      position: relative;
+      background-color: #CFA982;
+      background-image:
+        radial-gradient(rgba(138, 92, 48, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(255, 244, 224, 0.22) 1px, transparent 1px),
+        linear-gradient(145deg, #D5B18C 0%, #C69E73 100%);
+      background-size: 16px 16px, 23px 23px, 100% 100%;
+      background-position: 0 0, 8px 11px, 0 0;
+      border-radius: 30px;
+      padding: 46px 36px 50px;
+      box-shadow:
+        0 0 0 7px rgba(255, 253, 247, 0.92),
+        0 18px 42px rgba(27, 68, 125, 0.22);
+      border: 2.5px dashed rgba(255, 248, 223, 0.68);
+      overflow: visible;
+    }
+
+    /* Scalloped stamp edge strip on top & bottom */
+    .scallop-frame {
+      position: relative;
+      background: #CFA982;
+      background-image:
+        radial-gradient(rgba(120, 77, 37, 0.12) 1px, transparent 1px),
+        linear-gradient(135deg, #D8B591, #C59D72);
+      background-size: 14px 14px, 100% 100%;
+      padding: 42px 34px;
+      box-shadow: 0 18px 40px rgba(27, 68, 125, 0.2);
+      border-radius: 20px;
+    }
+    .scallop-frame::before,
+    .scallop-frame::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 16px;
+      background-image: radial-gradient(circle at 12px 16px, #CFA982 11px, transparent 11.5px);
+      background-size: 24px 16px;
+      pointer-events: none;
+    }
+    .scallop-frame::before { top: -15px; }
+    .scallop-frame::after {
+      bottom: -15px;
+      transform: rotate(180deg);
+    }
+
+    .cobalt-card {
+      background: linear-gradient(145deg, #2B6BB5 0%, #1F5192 100%);
+      color: var(--text-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-sticker);
+      position: relative;
+      overflow: hidden;
+    }
+    .cobalt-card::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1.5px dashed rgba(255, 253, 247, 0.42);
+      border-radius: calc(var(--radius-lg) - 8px);
+      pointer-events: none;
+    }
+    .cobalt-card h2, .cobalt-card h3, .cobalt-card h4 { color: #FFFDF7; }
+
+    .cream-card {
+      background: rgba(255, 253, 247, 0.96);
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-sticker);
+      position: relative;
+    }
+
+    .soft-note {
+      background: linear-gradient(135deg, #FFF9DB 0%, #FFFDF2 100%);
+      border: 2px solid #F4DA84;
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: 0 8px 18px rgba(184, 110, 20, 0.08);
+    }
+
+    /* Decorative Stickers from Gemini Web */
+    .sticker {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 8px 14px rgba(27, 68, 125, 0.18));
+      z-index: 6;
+    }
+    .sticker.float-a { animation: gentleBobA 5.8s ease-in-out infinite; }
+    .sticker.float-b { animation: gentleBobB 6.6s ease-in-out infinite 0.7s; }
+    .sticker.float-c { animation: gentleBobC 7.4s ease-in-out infinite 1.2s; }
+    @keyframes gentleBobA {
+      0%, 100% { transform: translateY(0) rotate(var(--r, -4deg)); }
+      50% { transform: translateY(-10px) rotate(calc(var(--r, -4deg) + 4deg)); }
+    }
+    @keyframes gentleBobB {
+      0%, 100% { transform: translateY(0) rotate(var(--r, 5deg)); }
+      50% { transform: translateY(-12px) rotate(calc(var(--r, 5deg) - 4deg)); }
+    }
+    @keyframes gentleBobC {
+      0%, 100% { transform: translateY(0) rotate(var(--r, -2deg)) scale(1); }
+      50% { transform: translateY(-8px) rotate(calc(var(--r, -2deg) + 3deg)) scale(1.04); }
+    }
+
+    /* Washi tape pinning top of Polaroid or cards */
+    .washi-tape {
+      position: absolute;
+      width: 112px;
+      height: auto !important;
+      aspect-ratio: auto !important;
+      object-fit: contain !important;
+      z-index: 8;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 5px rgba(27, 68, 125, 0.18));
+      opacity: 0.94;
+    }
+
+    /* Polaroid Frame */
+    .polaroid {
+      position: relative;
+      background: #FFFFFF;
+      padding: 11px 11px 32px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-polaroid);
+      transform: rotate(var(--tilt, -3deg));
+      transition: transform 0.38s var(--ease-spring), box-shadow 0.35s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04) translateY(-6px);
+      box-shadow: 0 22px 42px rgba(27, 68, 125, 0.28);
+      z-index: 12;
+    }
+    .polaroid > img:not(.washi-tape) {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+    .polaroid-caption {
+      font-family: var(--font-hand);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--cobalt-700);
+      text-align: center;
+      margin-top: 9px;
+      line-height: 1.2;
+    }
+
+    /* Typography Treatments */
+    .script-hero {
+      font-family: var(--font-script);
+      font-size: clamp(3rem, 7.6vw, 5.6rem);
+      color: #6DB3F2;
+      line-height: 1.22;
+      text-shadow:
+        -4px -4px 0 #FFFFFF,
+         4px -4px 0 #FFFFFF,
+        -4px  4px 0 #FFFFFF,
+         4px  4px 0 #FFFFFF,
+         0px -4px 0 #FFFFFF,
+         0px  4px 0 #FFFFFF,
+        -4px  0px 0 #FFFFFF,
+         4px  0px 0 #FFFFFF,
+         0px 10px 0 rgba(27, 68, 125, 0.26);
+      letter-spacing: 0.01em;
+      padding: 6px 0;
+    }
+    .script-title {
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      color: var(--cobalt-600);
+      line-height: 1.32;
+      text-shadow:
+        -3px -3px 0 #FFFFFF,
+         3px -3px 0 #FFFFFF,
+        -3px  3px 0 #FFFFFF,
+         3px  3px 0 #FFFFFF,
+         0px  5px 0 rgba(27, 68, 125, 0.16);
+    }
+    .script-title.on-dark {
+      color: #FFFDF7;
+      text-shadow: 0 4px 12px rgba(10, 32, 66, 0.34);
+    }
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 1.24;
+      color: var(--cobalt-700);
+      letter-spacing: -0.01em;
+    }
+    .hand-note {
+      font-family: var(--font-hand);
+      font-weight: 600;
+      color: var(--kraft-500);
+    }
+
+    /* Pill tags & buttons */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--sky-100);
+      color: var(--cobalt-700);
+      border: 1.5px solid rgba(35, 87, 156, 0.14);
+    }
+    .chip.cream { background: var(--cream-200); color: #5C4308; border-color: #E8CA61; }
+    .chip.kraft { background: #F5E8D9; color: #6E4A26; border-color: #D9B790; }
+    .chip.green { background: var(--sage-100); color: #20633F; border-color: #A7DCBA; }
+    .chip.rose { background: var(--rose-100); color: #9C2F49; border-color: #F2B6C4; }
+    .chip.blue-solid { background: var(--cobalt-600); color: #FFFDF7; border-color: transparent; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: all 0.28s var(--ease-spring);
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.95) !important; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2F70BE, #1D4D8C);
+      color: #FFFDF7;
+      box-shadow: 0 8px 20px rgba(27, 68, 125, 0.28);
+      border: 2px solid #FFFFFF;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px rgba(27, 68, 125, 0.36);
+    }
+    .btn-cream {
+      background: var(--cream-200);
+      color: var(--navy-800);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(140, 99, 59, 0.2);
+    }
+    .btn-cream:hover {
+      transform: translateY(-3px);
+      background: var(--cream-300);
+    }
+    .btn-ghost {
+      background: rgba(255, 253, 247, 0.9);
+      color: var(--cobalt-700);
+      border: 2px solid var(--sky-200);
+    }
+    .btn-ghost:hover {
+      background: var(--sky-100);
+      transform: translateY(-2px);
+    }
+      .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       HOME COVER PAGE (TRANG CHỦ — DREAMY GRAPH PAPER + P⭐RTFOLIO + CAT)
+       ===================================================================== */
+    .cover-stage {
+      min-height: calc(100dvh - 150px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0 18px;
+    }
+    .cover-card {
+      position: relative;
+      width: 100%;
+      max-width: 1020px;
+      min-height: clamp(460px, 68dvh, 590px);
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(139, 180, 232, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 180, 232, 0.16) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-radius: 34px;
+      border: 4px solid #8FB4F5;
+      box-shadow:
+        0 0 0 7px #F7B8CC,
+        0 24px 52px rgba(27, 68, 125, 0.22);
+      padding: 54px 32px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 20px;
+      overflow: visible;
+    }
+    .cover-wordmark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: clamp(2px, 0.7vw, 10px);
+      position: relative;
+      z-index: 4;
+      user-select: none;
+      margin-top: 6px;
+    }
+    .cover-letter {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 8.6vw, 6.4rem);
+      line-height: 1;
+      color: var(--lc, #5FA9F6);
+      -webkit-text-stroke: 4px #4B6FA8;
+      paint-order: stroke fill;
+      filter:
+        drop-shadow(0 0 0 #FFFFFF)
+        drop-shadow(0 6px 0 rgba(75, 111, 168, 0.22));
+      text-shadow:
+        -4px -4px 0 #FFFFFF,
+         4px -4px 0 #FFFFFF,
+        -4px  4px 0 #FFFFFF,
+         4px  4px 0 #FFFFFF,
+         0px -5px 0 #FFFFFF,
+         0px  5px 0 #FFFFFF,
+        -5px  0px 0 #FFFFFF,
+         5px  0px 0 #FFFFFF,
+        -5px -5px 0 #4B6FA8,
+         5px -5px 0 #4B6FA8,
+        -5px  5px 0 #4B6FA8,
+         5px  5px 0 #4B6FA8;
+      display: inline-block;
+      animation: letterPop 3.6s ease-in-out infinite var(--ld, 0s);
+      transition: transform 0.28s var(--ease-spring);
+    }
+    .cover-letter:hover {
+      transform: translateY(-14px) rotate(var(--lr, -6deg)) scale(1.1);
+    }
+    @keyframes letterPop {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(var(--lr, 1.5deg)); }
+    }
+    .cover-star-o {
+      width: clamp(3.1rem, 9.2vw, 6.9rem);
+      height: auto;
+      display: inline-block;
+      margin: 0 clamp(-2px, 0.2vw, 2px);
+      transform: translateY(-4px) rotate(-6deg);
+      filter: drop-shadow(0 8px 14px rgba(75, 111, 168, 0.26));
+      animation: starWiggle 4.2s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .cover-star-o:hover { transform: scale(1.16) rotate(14deg); }
+    @keyframes starWiggle {
+      0%, 100% { transform: translateY(-4px) rotate(-6deg); }
+      50% { transform: translateY(-12px) rotate(6deg); }
+    }
+
+    .cover-course-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 32px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #F8B6CA 0%, #F1A2BC 100%);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(0.96rem, 2.2vw, 1.38rem);
+      letter-spacing: 0.01em;
+      border: 3.5px solid #6F91C9;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.48),
+        0 8px 0 rgba(111, 145, 201, 0.28),
+        0 14px 26px rgba(212, 88, 115, 0.22);
+      position: relative;
+      z-index: 4;
+      text-shadow: 0 2px 6px rgba(143, 52, 82, 0.2);
+    }
+    .cover-student-meta {
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #4D6A9A;
+      background: rgba(240, 247, 255, 0.92);
+      padding: 6px 18px;
+      border-radius: var(--radius-pill);
+      border: 2px dashed #B9D4F5;
+      z-index: 4;
+    }
+    .cover-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px;
+      z-index: 4;
+    }
+    .cover-cat-sticker {
+      position: absolute;
+      width: clamp(132px, 19vw, 218px);
+      bottom: -24px;
+      right: clamp(8px, 3.5vw, 42px);
+      z-index: 8;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 20px rgba(27, 68, 125, 0.2));
+      animation: catBob 4.6s ease-in-out infinite;
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .cover-cat-sticker:hover { transform: scale(1.08) rotate(-4deg) translateY(-6px); }
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0) rotate(2deg); }
+      50% { transform: translateY(-8px) rotate(-2deg); }
+    }
+    .cover-bg-star {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      animation: twinkleFloat var(--dur, 6s) ease-in-out infinite var(--delay, 0s);
+    }
+
+    @media (max-width: 760px) {
+      .cover-card { padding: 44px 16px 156px; min-height: 460px; border-radius: 26px; }
+      .cover-letter {
+        -webkit-text-stroke: 2.5px #4B6FA8;
+        text-shadow:
+          -2.5px -2.5px 0 #FFFFFF, 2.5px -2.5px 0 #FFFFFF,
+          -2.5px  2.5px 0 #FFFFFF, 2.5px  2.5px 0 #FFFFFF,
+          -3px -3px 0 #4B6FA8, 3px -3px 0 #4B6FA8,
+          -3px  3px 0 #4B6FA8, 3px  3px 0 #4B6FA8;
+      }
+      .cover-course-pill { padding: 11px 18px; font-size: 0.92rem; line-height: 1.35; display: block; text-align: center; }
+      .cover-cat-sticker { width: 132px; right: 50%; transform: translateX(50%); bottom: 12px; animation: none; }
+    }
+
+    /* =====================================================================
+       HOME / ABOUT ME LAYOUT
+       ===================================================================== */
+    .hero-wrap {
+      position: relative;
+      padding: 26px 0 18px;
+    }
+    .hero-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      padding: 48px 44px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 253, 247, 0.92);
+      color: var(--cobalt-700);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(27, 68, 125, 0.14);
+      margin-bottom: 12px;
+    }
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .hero-meta-badge {
+      background: rgba(255, 253, 247, 0.9);
+      color: var(--cobalt-700);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(80, 48, 20, 0.12);
+    }
+    .hero-intro-line {
+      font-size: 1.02rem;
+      color: #3D2812;
+      font-weight: 500;
+      background: rgba(255, 253, 247, 0.78);
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      margin-bottom: 20px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-visual-stack {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
+    }
+    .hero-polaroid-main {
+      width: 268px;
+      z-index: 4;
+      --tilt: -3.5deg;
+    }
+    .hero-camera-sticker {
+      position: absolute;
+      width: 176px;
+      right: -38px;
+      bottom: -16px;
+      z-index: 6;
+      --r: 8deg;
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .hero-compass-sticker {
+      position: absolute;
+      width: 158px;
+      left: -22px;
+      bottom: -24px;
+      z-index: 6;
+      --r: -6deg;
+    }
+
+    /* About grid sections */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .section-gap { margin-top: 28px; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-heading h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.55rem;
+      color: var(--cobalt-700);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .heading-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cream-300);
+      border: 3px solid var(--cobalt-600);
+      display: inline-block;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(255, 253, 247, 0.35);
+      font-size: 0.94rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { font-weight: 700; color: var(--cream-200); }
+
+    .interest-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .interest-pill {
+      background: rgba(255, 253, 247, 0.16);
+      border: 1.5px solid rgba(255, 253, 247, 0.42);
+      color: #FFFDF7;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: transform 0.25s var(--ease-spring), background 0.2s;
+    }
+    .interest-pill:hover { transform: translateY(-2px) rotate(-2deg); background: rgba(255, 253, 247, 0.26); }
+
+    /* Goal list cards */
+    .goal-card {
+      background: var(--cream-50);
+      border: 2.5px solid var(--sky-200);
+      border-radius: 20px;
+      padding: 18px 20px;
+      transition: all 0.3s var(--ease-spring);
+      position: relative;
+      height: 100%;
+    }
+    .goal-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cobalt-500);
+      box-shadow: var(--shadow-sticker);
+    }
+    .goal-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: var(--sky-100);
+      margin-bottom: 10px;
+    }
+    .goal-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--cobalt-700);
+      margin-bottom: 6px;
+    }
+    .goal-card p { font-size: 0.92rem; color: var(--text-muted); }
+
+    /* Roadmap strip on Home */
+    .mini-roadmap {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .roadmap-node {
+      background: var(--cream-50);
+      border: 2.5px solid #FFFFFF;
+      border-radius: 20px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sticker);
+      transition: all 0.3s var(--ease-spring);
+      cursor: pointer;
+    }
+    .roadmap-node:hover {
+      transform: translateY(-6px) rotate(-1.5deg);
+      background: var(--cream-100);
+      box-shadow: var(--shadow-float);
+    }
+    .roadmap-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cobalt-600);
+      color: #FFFDF7 !important;
+      font-family: var(--font-display);
+      font-size: 1rem !important;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .roadmap-node strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--cobalt-700);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .roadmap-node > span:not(.roadmap-num) {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.25;
+    }
+
+    /* =====================================================================
+       PROJECTS HUB (Overview Grid of 6 Exercises)
+       ===================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: rgba(255, 253, 247, 0.96);
+      border: 3px solid #FFFFFF;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sticker);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.34s var(--ease-spring);
+      cursor: pointer;
+      position: relative;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-float);
+    }
+    .project-thumb {
+      position: relative;
+      height: 185px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--sky-100), var(--cream-100));
+    }
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+    .project-card:hover .project-thumb img { transform: scale(1.06); }
+    .project-thumb-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--cobalt-700);
+      color: #FFFDF7;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.84rem;
+      box-shadow: 0 4px 12px rgba(20, 34, 56, 0.25);
+    }
+    .project-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .project-chapter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kraft-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .project-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--cobalt-700);
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+    .project-body p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--sky-200);
+    }
+
+    /* =====================================================================
+       EXERCISE PAGE HEADER + TOP GOOGLE DRIVE PDF PREVIEW EMBED
+       ===================================================================== */
+    .ex-header {
+      position: relative;
+      background: linear-gradient(135deg, #2B6CB6 0%, #1C4C8A 100%);
+      color: #FFFDF7;
+      border-radius: 28px;
+      padding: 28px 30px;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-float);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .ex-header::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1.5px dashed rgba(255, 253, 247, 0.36);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    .ex-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .ex-title-block {
+      position: relative;
+      z-index: 2;
+    }
+    .ex-chapter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cream-200);
+      color: var(--navy-800);
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+    .ex-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.24;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .ex-header p {
+      font-size: 0.96rem;
+      color: rgba(255, 253, 247, 0.92);
+      max-width: 780px;
+    }
+
+    /* Drive PDF Embed Frame */
+    .drive-viewer {
+      background: var(--cream-50);
+      border: 3px solid #FFFFFF;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sticker);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .drive-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      background: linear-gradient(90deg, var(--sky-100), var(--cream-100));
+      border-bottom: 2px solid rgba(35, 87, 156, 0.1);
+    }
+    .drive-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--cobalt-700);
+    }
+    .drive-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .drive-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8BC4F5;
+    }
+    .drive-dots span:nth-child(2) { background: #F6DC74; }
+    .drive-dots span:nth-child(3) { background: #D8B792; }
+    .drive-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .drive-frame-wrap {
+      position: relative;
+      height: 440px;
+      background: #EEF4FB;
+      transition: height 0.35s var(--ease-smooth);
+    }
+    .drive-frame-wrap.is-collapsed { height: 0; }
+    .drive-frame-wrap.is-tall { height: 680px; }
+    .drive-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .drive-hint {
+      padding: 8px 18px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #FFFDF7;
+      border-top: 1px dashed var(--sky-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Section anchors inside exercise pages */
+    .ex-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .ex-meta-card {
+      background: var(--cream-50);
+      border: 2.5px solid #FFFFFF;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-sticker);
+    }
+    .ex-meta-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--cobalt-700);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ex-meta-card p, .ex-meta-card li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .ex-meta-card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+    }
+
+    /* Bottom exercise pager */
+    .ex-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      padding: 18px 22px;
+      background: rgba(255, 253, 247, 0.94);
+      border: 3px solid #FFFFFF;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sticker);
+    }
+
+    /* Figure / Screenshot thumbnail cards (clickable to lightbox) */
+    .fig-card {
+      background: #FFFFFF;
+      border: 2px solid var(--sky-100);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(27, 68, 125, 0.09);
+      cursor: zoom-in;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+    }
+    .fig-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 14px 26px rgba(27, 68, 125, 0.16);
+    }
+    .fig-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #F4F8FC;
+    }
+    .fig-cap {
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #FFFDF7;
+      border-top: 1px solid var(--sky-100);
+      line-height: 1.4;
+    }
+    .fig-cap strong { color: var(--cobalt-700); }
+
+    /* Sub-tabs (used in Bài 3, Bài 4, Bài 5, Bài 6 labs) */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--sky-50);
+      color: var(--cobalt-700);
+      border: 2px solid var(--sky-200);
+      transition: all 0.25s var(--ease-spring);
+    }
+    .pill-tab:hover { background: var(--sky-100); transform: translateY(-2px); }
+    .pill-tab.is-active {
+      background: var(--cobalt-600);
+      color: #FFFDF7;
+      border-color: var(--cobalt-600);
+      box-shadow: 0 6px 14px rgba(35, 87, 156, 0.26);
+    }
+
+    /* =====================================================================
+       BÀI 1: INTERACTIVE 12-STEP FILE EXPLORER & FOLDER TREE
+       ===================================================================== */
+    .b1-lab {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .b1-tree-panel {
+      background: #1B2C44;
+      color: #EAF3FF;
+      border-radius: 22px;
+      padding: 18px;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-sticker);
+      position: sticky;
+      top: 90px;
+      font-size: 0.86rem;
+    }
+    .b1-win-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--cream-200);
+    }
+    .tree-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      margin-bottom: 3px;
+      transition: all 0.3s ease;
+    }
+    .tree-line.indent-1 { padding-left: 24px; }
+    .tree-line.indent-2 { padding-left: 42px; }
+    .tree-line.state-new { background: rgba(62, 142, 99, 0.28); color: #C2F5D4; }
+    .tree-line.state-mod { background: rgba(246, 220, 116, 0.24); color: #FFF1A8; }
+    .tree-line.state-del { background: rgba(212, 88, 115, 0.28); color: #FFD0DA; text-decoration: line-through; }
+    .tree-line.state-active { background: rgba(93, 164, 232, 0.28); border: 1px solid rgba(139, 196, 245, 0.55); }
+    .tree-badge {
+      margin-left: auto;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.16);
+    }
+    .b1-step-pills {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .b1-step-btn {
+      padding: 7px 4px;
+      border-radius: 12px;
+      background: var(--sky-50);
+      border: 2px solid var(--sky-200);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--cobalt-700);
+      transition: all 0.24s var(--ease-spring);
+    }
+    .b1-step-btn:hover { background: var(--sky-100); transform: translateY(-2px); }
+    .b1-step-btn.is-active {
+      background: var(--cobalt-600);
+      color: #FFFDF7;
+      border-color: var(--cobalt-600);
+      transform: scale(1.04);
+    }
+    .b1-step-btn.is-done { background: var(--sage-100); border-color: #93D2A9; color: #1E613D; }
+    .b1-step-btn.is-active.is-done { background: var(--cobalt-600); color: #FFFDF7; border-color: var(--cobalt-600); }
+
+    .b1-detail-card {
+      background: var(--cream-50);
+      border: 3px solid #FFFFFF;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-sticker);
+    }
+    .b1-img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .b1-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    /* =====================================================================
+       BÀI 2: ACADEMIC SOURCE APPRAISAL WORKBENCH (10 REAL SOURCES)
+       ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      background: var(--sky-50);
+      border-radius: 18px;
+      border: 2px solid var(--sky-100);
+    }
+    .search-input {
+      flex: 1 1 220px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--sky-200);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+    .search-input:focus { border-color: var(--cobalt-500); outline: none; }
+    .source-card {
+      background: #FFFFFF;
+      border: 2px solid var(--sky-100);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      transition: all 0.28s var(--ease-spring);
+      cursor: pointer;
+    }
+    .source-card:hover { border-color: var(--sky-400); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(27, 68, 125, 0.1); }
+    .source-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .score-ring {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: conic-gradient(var(--ring-color, #2E6CB8) calc(var(--pct, 100) * 1%), #E7EFF8 0);
+      position: relative;
+    }
+    .score-ring::after {
+      content: attr(data-score);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+      color: var(--navy-800);
+      font-size: 0.82rem;
+    }
+    .source-extra {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--sky-200);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .source-card.open .source-extra { display: block; animation: fadeInSoft 0.3s ease; }
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kw-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kw-pill {
+      padding: 7px 14px;
+      background: #FFFFFF;
+      border: 2px solid var(--sky-200);
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--cobalt-700);
+      transition: all 0.22s var(--ease-spring);
+    }
+    .kw-pill:hover { background: var(--cream-200); border-color: #E2C35B; transform: translateY(-2px); }
+
+    /* Charts */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 48px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+    }
+    .bar-track {
+      height: 14px;
+      background: #E8F1FA;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--sky-400), var(--cobalt-600));
+      transition: width 0.85s var(--ease-smooth);
+    }
+
+    /* =====================================================================
+       BÀI 3: INTERACTIVE PROMPT ENGINEERING LAB (9 REAL PROMPTS)
+       ===================================================================== */
+    .prompt-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .prompt-col {
+      background: #FFFFFF;
+      border: 2.5px solid var(--sky-100);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.28s var(--ease-spring);
+    }
+    .prompt-col.lvl-basic { border-top: 6px solid #9CB4CC; }
+    .prompt-col.lvl-improved { border-top: 6px solid #4A92D8; }
+    .prompt-col.lvl-advanced { border-top: 6px solid #1E559B; background: linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 100%); }
+    .prompt-col:hover { transform: translateY(-4px); box-shadow: var(--shadow-sticker); }
+
+    .prompt-box {
+      background: #F4F8FD;
+      border: 1.5px solid #DCE8F7;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 0.83rem;
+      line-height: 1.62;
+      white-space: pre-line;
+      color: var(--navy-800);
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .prompt-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .ptag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--sky-100);
+      color: var(--cobalt-700);
+    }
+    .ptag.ok { background: var(--sage-100); color: #1E613D; }
+    .ptag.warn { background: var(--amber-100); color: var(--amber-600); }
+
+    /* Clean Styled Table */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 2px solid var(--sky-100);
+      background: #FFFFFF;
+    }
+    table.styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.88rem;
+    }
+    table.styled-table th {
+      background: var(--cobalt-600);
+      color: #FFFDF7;
+      text-align: left;
+      padding: 12px 14px;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+    table.styled-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #EAF1F8;
+      vertical-align: top;
+      color: var(--text-main);
+    }
+    table.styled-table tr:last-child td { border-bottom: none; }
+    table.styled-table tbody tr:hover { background: #F7FBFF; }
+
+    /* =====================================================================
+       BÀI 4: ECOSYSTEM, KANBAN SIMULATOR, DRIVE TREE, LOG & CHALLENGES
+       ===================================================================== */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .eco-node {
+      background: #FFFFFF;
+      border: 2.5px solid var(--sky-200);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-spring);
+    }
+    .eco-node:hover { transform: translateY(-4px); }
+    .eco-node.is-active {
+      background: var(--cobalt-600);
+      color: #FFFDF7;
+      border-color: var(--cobalt-600);
+      box-shadow: var(--shadow-sticker);
+    }
+    .eco-node.is-active small { color: var(--cream-200); }
+    .eco-node small { display: block; color: var(--text-muted); font-size: 0.78rem; margin-top: 3px; }
+
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kanban-col {
+      background: #F0F6FC;
+      border: 2px solid #D9E8F7;
+      border-radius: 18px;
+      padding: 12px;
+      min-height: 220px;
+    }
+    .kanban-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: var(--cobalt-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #D9E8F7;
+    }
+    .k-card {
+      background: #FFFFFF;
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      box-shadow: 0 3px 10px rgba(27, 68, 125, 0.08);
+      border-left: 4px solid var(--cobalt-500);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring);
+      font-size: 0.84rem;
+    }
+    .k-card:hover { transform: translateY(-2px) scale(1.015); }
+    .k-card.done { border-left-color: var(--sage-500); }
+    .k-card.doing { border-left-color: #E09F1F; }
+    .k-labels { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 5px; }
+    .k-label { font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; color: #FFFFFF; }
+    .k-label.nd { background: #2E8A56; }
+    .k-label.qt { background: #CE4B4B; }
+    .k-prog {
+      height: 6px;
+      background: #E8F0F8;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+    .k-prog > span { display: block; height: 100%; background: var(--cobalt-500); border-radius: 99px; }
+
+    /* Accordion */
+    .accordion-item {
+      background: #FFFFFF;
+      border: 2px solid var(--sky-100);
+      border-radius: 18px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .accordion-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--cobalt-700);
+      background: #FFFFFF;
+      transition: background 0.2s;
+    }
+    .accordion-btn:hover { background: var(--sky-50); }
+    .accordion-body {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+    .accordion-item.open .accordion-body { display: block; animation: fadeInSoft 0.28s ease; }
+
+    /* Naming Formula Builder */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .formula-grid input, .formula-grid select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--sky-200);
+      font-family: inherit;
+      font-size: 0.82rem;
+      background: #FFFFFF;
+      color: var(--navy-800);
+    }
+    .formula-preview {
+      background: #1B2C44;
+      color: #FCEBA2;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      overflow-wrap: anywhere;
+    }
+    #fnResult { white-space: nowrap; overflow-x: auto; max-width: 100%; }
+
+    /* =====================================================================
+       BÀI 5: CREATIVE AI SHOWCASE & PILLARS
+       ===================================================================== */
+    .subak-hero-banner {
+      background: linear-gradient(135deg, #275B4B 0%, #3E7B64 55%, #C97D45 100%);
+      color: #FFFDF7;
+      border-radius: 26px;
+      padding: 28px;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-float);
+      position: relative;
+      overflow: hidden;
+    }
+    .subak-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .subak-stat {
+      background: rgba(255, 253, 247, 0.16);
+      border: 1.5px solid rgba(255, 253, 247, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      backdrop-filter: blur(6px);
+    }
+    .subak-stat strong { display: block; font-family: var(--font-display); font-size: 1.25rem; color: #FCEBA2; }
+    .subak-stat span { font-size: 0.78rem; color: rgba(255, 253, 247, 0.9); }
+
+    .triad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .triad-card {
+      background: #FFFFFF;
+      border: 2.5px solid #D9EADF;
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-spring);
+    }
+    .triad-card:hover { transform: translateY(-4px); border-color: #3E8E63; }
+    .triad-card.is-active { background: #E9F6EE; border-color: #2E7A52; box-shadow: var(--shadow-sticker); }
+
+    .hotspot-stage {
+      position: relative;
+      max-width: 540px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #FFFFFF;
+      box-shadow: var(--shadow-float);
+    }
+    .hotspot-stage img { width: 100%; height: auto; display: block; }
+    .hotspot-pin {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #CE6B33;
+      color: #FFFFFF;
+      border: 3px solid #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s var(--ease-spring);
+      animation: pinPulse 2.4s infinite;
+    }
+    .hotspot-pin:hover, .hotspot-pin.is-active {
+      transform: translate(-50%, -50%) scale(1.22);
+      background: var(--cobalt-600);
+      animation: none;
+    }
+    @keyframes pinPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(206, 107, 51, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(206, 107, 51, 0); }
+    }
+
+    .split-meter {
+      display: flex;
+      height: 28px;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 68, 125, 0.14);
+      margin: 12px 0;
+    }
+    .split-human {
+      width: 60%;
+      background: linear-gradient(90deg, #2E6CB8, #3E8E63);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .split-ai {
+      width: 40%;
+      background: linear-gradient(90deg, #D8B792, #E9C97B);
+      color: #4D3112;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       BÀI 6: 6 PRINCIPLES FLIP CARDS & CHECKLIST
+       ===================================================================== */
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .principle-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--sky-100);
+      border-radius: 22px;
+      padding: 20px;
+      transition: all 0.3s var(--ease-spring);
+      cursor: pointer;
+      position: relative;
+    }
+    .principle-card:hover { transform: translateY(-5px); border-color: var(--cobalt-500); box-shadow: var(--shadow-sticker); }
+    .p-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cobalt-500), var(--cobalt-700));
+      color: #FFFDF7;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px solid var(--sky-100);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .check-item:hover { background: var(--sky-50); }
+    .check-item.is-checked { background: var(--sage-100); border-color: #8FD0A7; }
+    .check-box {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--cobalt-500);
+      display: grid;
+      place-items: center;
+      background: #FFFFFF;
+      color: transparent;
+      font-weight: 900;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+    .check-item.is-checked .check-box {
+      background: var(--sage-500);
+      border-color: var(--sage-500);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       LIGHTBOX MODAL & TOAST
+       ===================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 29, 51, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; animation: fadeInSoft 0.22s ease; }
+    .lightbox-inner {
+      max-width: 96vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+    .lightbox-inner img {
+      max-width: 92vw;
+      max-height: 78vh;
+      border-radius: 14px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: #FFFFFF;
+    }
+    .lightbox-cap {
+      color: #FFFDF7;
+      font-size: 0.92rem;
+      text-align: center;
+      max-width: 780px;
+    }
+    .lb-btn {
+      position: fixed;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 253, 247, 0.94);
+      color: var(--cobalt-700);
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      transition: transform 0.2s var(--ease-spring);
+    }
+    .lb-btn:hover { transform: scale(1.1); }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { top: 50%; left: 18px; transform: translateY(-50%); }
+    .lb-next { top: 50%; right: 18px; transform: translateY(-50%); }
+
+    /* Drive Fullscreen Modal */
+    .drive-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 29, 51, 0.82);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .drive-modal.open { display: flex; }
+    .drive-modal-box {
+      width: min(1160px, 96vw);
+      height: 92vh;
+      background: #FFFFFF;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.45);
+    }
+    .drive-modal-box iframe { flex: 1; border: 0; width: 100%; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--navy-900);
+      color: #FFFDF7;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.26);
+      z-index: 990;
+      opacity: 0;
+      transition: all 0.34s var(--ease-spring);
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Scroll to top dreamy star */
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cream-200), #FFFFFF);
+      border: 2.5px solid var(--cobalt-600);
+      color: var(--cobalt-700);
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sticker);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: all 0.3s var(--ease-spring);
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-top:hover { transform: translateY(-4px) scale(1.08); }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto 30px;
+      padding: 0 16px;
+    }
+    .footer-card {
+      background: rgba(255, 253, 247, 0.94);
+      border: 3px solid #FFFFFF;
+      border-radius: 26px;
+      padding: 22px 28px;
+      box-shadow: var(--shadow-sticker);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .footer-card strong { color: var(--cobalt-700); }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 980px) {
+      .hero-board { grid-template-columns: 1fr; padding: 36px 26px; text-align: center; }
+      .hero-meta-strip, .hero-actions { justify-content: center; }
+      .hero-intro-line { margin-left: auto; margin-right: auto; }
+      .hero-visual-stack { min-height: 310px; margin-top: 10px; }
+      .mini-roadmap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .b1-lab { grid-template-columns: 1fr; }
+      .b1-tree-panel { position: static; }
+      .prompt-compare-grid, .ex-meta-grid, .principle-grid, .triad-grid { grid-template-columns: 1fr; }
+      .eco-grid, .kanban-board, .subak-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .nav-shell {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #FFFDF7;
+      }
+      .mobile-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 16px;
+        right: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        background: #FFFDF7;
+        border: 3px solid #FFFFFF;
+        border-radius: 24px;
+        padding: 12px;
+        box-shadow: 0 22px 48px rgba(20, 34, 56, 0.28);
+        z-index: 600;
+        display: none;
+      }
+      .nav-links.open { display: flex; opacity: 1; }
+      .submenu {
+        position: static;
+        transform: none;
+        width: 100%;
+        box-shadow: none;
+        border: 1.5px dashed var(--sky-200);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        display: none;
+        margin-top: 6px;
+      }
+      .nav-item.has-sub.open .submenu { display: block; }
+      .nav-item.has-sub:hover .submenu { display: none; }
+      .nav-item.has-sub.open:hover .submenu { display: block; }
+      .grid-2, .grid-3, .projects-grid { grid-template-columns: 1fr; }
+      .mini-roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .eco-grid, .kanban-board, .subak-stats { grid-template-columns: 1fr; }
+      .b1-step-pills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .info-row { grid-template-columns: 1fr; gap: 2px; }
+      .hero-camera-sticker { width: 108px; right: -14px; bottom: -32px; }
+      .hero-compass-sticker { width: 104px; left: -12px; bottom: -32px; }
+      .drive-frame-wrap { height: 340px; }
+      .sticker.hide-mobile { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Sample template placeholder helpers */
+    .drive-placeholder {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 28px;
+      background:
+        repeating-linear-gradient(-45deg, rgba(139, 196, 245, 0.08), rgba(139, 196, 245, 0.08) 12px, transparent 12px, transparent 24px),
+        #F4F9FF;
+      color: var(--cobalt-700);
+    }
+    .drive-placeholder code {
+      background: #FFFFFF;
+      border: 1.5px solid var(--sky-200);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--navy-800);
+    }
+    .img-placeholder-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(135deg, #EEF6FF 0%, #FFFDF5 100%);
+      border-bottom: 1px dashed var(--sky-200);
+      color: var(--cobalt-600);
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .img-placeholder-box.tall {
+      aspect-ratio: 4 / 5;
+    }
+    .img-placeholder-box small {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .project-thumb .img-placeholder-box {
+      height: 100%;
+      aspect-ratio: auto;
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-ribbon" id="progressRibbon"></div>
+
+  <!-- Ambient floating sparkles -->
+  <div class="ambient-layer" aria-hidden="true">
+    <svg class="ambient-sparkle" style="top:12%;left:4%;width:24px;--dur:6.4s" viewBox="0 0 24 24"><path fill="#FFFDF5" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/></svg>
+    <svg class="ambient-sparkle" style="top:28%;right:5%;width:28px;--dur:7.2s;--delay:1s" viewBox="0 0 24 24"><path fill="#FCEBA2" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/></svg>
+    <svg class="ambient-sparkle" style="top:64%;left:3%;width:20px;--dur:5.9s;--delay:2s" viewBox="0 0 24 24"><path fill="#8BC4F5" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/></svg>
+    <svg class="ambient-sparkle" style="top:78%;right:7%;width:22px;--dur:8.1s;--delay:0.5s" viewBox="0 0 24 24"><path fill="#FFFDF5" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/></svg>
+  </div>
+
+  <!-- ===================================================================
+       STICKY SCRAPBOOK NAVBAR
+       =================================================================== -->
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Điều hướng chính">
+      <a href="#trang-chu" class="brand-pill" data-nav="trang-chu">
+        <img src="avt.jpg" alt="Ảnh đại diện [Họ và tên]" class="brand-avatar" />
+        <span>
+          [Họ và tên]
+          <span class="brand-sub">[MSSV] • [Ngành học]</span>
+        </span>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-item">
+          <button class="nav-btn is-active" data-nav="trang-chu">Trang chủ</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-nav="gioi-thieu">Giới thiệu</button>
+        </li>
+        <li class="nav-item has-sub" id="projectsMenuWrap">
+          <button class="nav-btn" data-nav="du-an" id="projectsNavBtn" aria-haspopup="true" aria-expanded="false">
+            Dự án <span class="nav-chevron">▾</span>
+          </button>
+          <ul class="submenu" role="menu">
+            <li><button class="sub-link" data-nav="bai-1"><span class="sub-num">1</span><span class="sub-text"><strong>Thao tác tệp tin &amp; thư mục</strong><span>Chương 1 • [Số bước]</span></span></button></li>
+            <li><button class="sub-link" data-nav="bai-2"><span class="sub-num">2</span><span class="sub-text"><strong>Tìm kiếm &amp; đánh giá học thuật</strong><span>Chương 2 • [Số nguồn]</span></span></button></li>
+            <li><button class="sub-link" data-nav="bai-3"><span class="sub-num">3</span><span class="sub-text"><strong>Viết Prompt hiệu quả</strong><span>Chương 3 • [Số phiên bản]</span></span></button></li>
+            <li><button class="sub-link" data-nav="bai-4"><span class="sub-num">4</span><span class="sub-text"><strong>Công cụ hợp tác trực tuyến</strong><span>Chương 4 • Dự án nhóm</span></span></button></li>
+            <li><button class="sub-link" data-nav="bai-5"><span class="sub-num">5</span><span class="sub-text"><strong>AI tạo sinh sáng tạo nội dung</strong><span>Chương 5 • [Tên sản phẩm]</span></span></button></li>
+            <li><button class="sub-link" data-nav="bai-6"><span class="sub-num">6</span><span class="sub-text"><strong>Sử dụng AI có trách nhiệm</strong><span>Chương 6 • Bộ nguyên tắc</span></span></button></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-nav="tong-ket">Tổng kết</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-stage">
+    <!-- =================================================================
+         TAB 0: TRANG CHỦ (COVER)
+         ================================================================= -->
+    <section class="tab-page is-active" id="page-trang-chu" data-page="trang-chu">
+      <div class="cover-stage">
+        <div class="cover-card">
+          <svg class="cover-bg-star" style="top:26px;left:11%;width:44px;--dur:5.8s" viewBox="0 0 24 24"><path fill="#95C2F7" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
+          <svg class="cover-bg-star" style="bottom:52px;left:8%;width:32px;--dur:6.8s;--delay:0.8s" viewBox="0 0 24 24"><path fill="#F8D86A" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
+          <svg class="cover-bg-star" style="top:38px;right:10%;width:36px;--dur:7.2s;--delay:1.2s" viewBox="0 0 24 24"><path fill="#F6B2C8" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
+          <svg class="cover-bg-star" style="top:54%;right:6%;width:48px;--dur:6.2s;--delay:0.4s" viewBox="0 0 24 24"><path fill="#A6CBFA" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
+
+          <img src="assets/sticker_bow.png" alt="" class="sticker float-a hide-mobile" style="width:110px;top:-42px;left:32px;--r:-12deg;" />
+          <img src="assets/sticker_cloud.png" alt="" class="sticker float-c hide-mobile" style="width:142px;bottom:-38px;left:-32px;--r:-3deg;" />
+
+          <h1 class="cover-wordmark" aria-label="Portfolio">
+            <span class="cover-letter" style="--lc:#5CA6F7;--lr:-4deg;--ld:0s">P</span>
+            <img src="assets/sticker_puffy_star.png" alt="O" class="cover-star-o" id="coverStarO" title="Bấm vào ngôi sao nha!" />
+            <span class="cover-letter" style="--lc:#F6A5BC;--lr:3deg;--ld:0.25s">R</span>
+            <span class="cover-letter" style="--lc:#F7D55C;--lr:-3deg;--ld:0.5s">T</span>
+            <span class="cover-letter" style="--lc:#F297B8;--lr:4deg;--ld:0.75s">F</span>
+            <span class="cover-letter" style="--lc:#5CA6F7;--lr:-2deg;--ld:1s">O</span>
+            <span class="cover-letter" style="--lc:#F6A5BC;--lr:3deg;--ld:1.25s">L</span>
+            <span class="cover-letter" style="--lc:#9ABEF8;--lr:-3deg;--ld:1.5s">I</span>
+            <span class="cover-letter" style="--lc:#F297B8;--lr:4deg;--ld:1.75s">O</span>
+          </h1>
+
+          <div class="cover-course-pill">★ Nhập môn Công nghệ số &amp; Ứng dụng AI</div>
+
+          <div class="cover-student-meta">
+            [Họ và tên] • MSSV [Mã sinh viên] • [Ngành học] — [Tên trường]
+          </div>
+
+          <div class="cover-actions">
+            <button class="btn btn-primary" data-nav="gioi-thieu">Bắt đầu khám phá →</button>
+            <button class="btn btn-cream" data-nav="du-an">Xem 6 bài tập</button>
+          </div>
+
+          <img src="assets/sticker_cat.png" alt="Bé mèo pastel trang trí" class="cover-cat-sticker" id="coverCat" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 1: GIỚI THIỆU (ABOUT ME)
+         ================================================================= -->
+    <section class="tab-page" id="page-gioi-thieu" data-page="gioi-thieu">
+      <div class="hero-wrap">
+        <div class="scallop-frame hero-board">
+          <img src="assets/sticker_bow.png" alt="" class="sticker float-a hide-mobile" style="width:118px;top:-44px;right:18px;--r:8deg;" />
+          <img src="assets/sticker_stars.png" alt="" class="sticker float-b hide-mobile" style="width:116px;left:-42px;top:-34px;--r:-12deg;" />
+          <img src="assets/sticker_cloud.png" alt="" class="sticker float-c hide-mobile" style="width:154px;right:-36px;bottom:-38px;--r:3deg;" />
+
+          <div>
+            <div class="hero-eyebrow">✨ [Tên trường] • [Đại học / Khoa]</div>
+            <h1 class="script-hero">Portfolio</h1>
+            <div class="hero-meta-strip">
+              <span class="hero-meta-badge">👩‍🎓 [Họ và tên]</span>
+              <span class="hero-meta-badge">🆔 MSSV: [Mã sinh viên]</span>
+              <span class="hero-meta-badge">🌏 [Ngành học]</span>
+            </div>
+            <p class="hero-intro-line">
+              [Viết 2–3 câu tự giới thiệu ngắn gọn, thân thiện về bản thân bạn: bạn đang học ngành gì, trường nào và mong muốn chia sẻ điều gì trong cuốn Portfolio số này.]
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-nav="du-an">Khám phá 6 bài tập →</button>
+              <button class="btn btn-cream" data-nav="tong-ket">Đọc phần Tổng kết</button>
+            </div>
+          </div>
+
+          <div class="hero-visual-stack" id="heroParallax">
+            <div class="polaroid hero-polaroid-main" data-tilt="1">
+              <img src="assets/washi_1.png" alt="" class="washi-tape" style="top:-18px;left:50%;transform:translateX(-50%) rotate(-3deg);" />
+              <img src="avt.jpg" alt="Chân dung [Họ và tên]" />
+              <div class="polaroid-caption">[Tên gọi] • [Lớp/Trường] ♡</div>
+            </div>
+            <img src="assets/sticker_camera.png" alt="" class="sticker float-b hero-camera-sticker" />
+            <img src="assets/sticker_compass.png" alt="" class="sticker float-a hero-compass-sticker" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 section-gap reveal">
+        <div class="cobalt-card">
+          <h2 class="script-title on-dark" style="margin-bottom:14px;">Xin chào, mình là [Tên]</h2>
+          <div class="info-row"><span class="info-label">Họ và tên</span><span>[Điền họ và tên đầy đủ]</span></div>
+          <div class="info-row"><span class="info-label">Mã sinh viên</span><span>[Điền MSSV]</span></div>
+          <div class="info-row"><span class="info-label">Ngành học</span><span>[Điền ngành học]</span></div>
+          <div class="info-row"><span class="info-label">Trường</span><span>[Điền tên trường / đại học]</span></div>
+          <div class="info-row"><span class="info-label">Học phần</span><span>[Điền tên học phần]</span></div>
+          <div style="margin-top:16px;font-size:0.9rem;color:var(--cream-200);font-weight:700;">Sở thích &amp; điều mình mê:</div>
+          <div class="interest-pills">
+            <span class="interest-pill">✨ [Sở thích 1]</span>
+            <span class="interest-pill">📖 [Sở thích 2]</span>
+            <span class="interest-pill">💡 [Sở thích 3]</span>
+            <span class="interest-pill">☕ [Sở thích 4]</span>
+          </div>
+        </div>
+
+        <div class="cream-card">
+          <div class="section-heading" style="margin-bottom:12px;">
+            <h2><span class="heading-dot"></span>Mục tiêu học tập &amp; định hướng</h2>
+          </div>
+          <p style="font-size:0.94rem;color:var(--text-muted);margin-bottom:14px;">
+            [Chia sẻ ngắn gọn quan điểm học tập của bạn và lý do bạn muốn kết hợp kiến thức chuyên ngành với công nghệ số.]
+          </p>
+          <div style="display:grid;gap:10px;">
+            <div class="soft-note" style="padding:13px 16px;">
+              <strong style="color:var(--cobalt-700);">Ngắn hạn (trong năm học này)</strong>
+              <p style="font-size:0.88rem;color:var(--text-muted);margin-top:2px;">[Điền mục tiêu ngắn hạn của bạn...]</p>
+            </div>
+            <div class="soft-note" style="padding:13px 16px;background:linear-gradient(135deg,#ECF6FF,#FFFDF8);border-color:var(--sky-200);">
+              <strong style="color:var(--cobalt-700);">Trung hạn (trong quá trình học đại học)</strong>
+              <p style="font-size:0.88rem;color:var(--text-muted);margin-top:2px;">[Điền mục tiêu trung hạn của bạn...]</p>
+            </div>
+            <div class="soft-note" style="padding:13px 16px;background:linear-gradient(135deg,#F3ECE2,#FFFDF8);border-color:var(--kraft-200);">
+              <strong style="color:var(--kraft-500);">Dài hạn (định hướng cá nhân)</strong>
+              <p style="font-size:0.88rem;color:var(--text-muted);margin-top:2px;">[Điền định hướng nghề nghiệp / học tập dài hạn...]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Mục tiêu của cuốn Portfolio này</h2>
+          <span class="hand-note">[Khẩu hiệu ngắn của bạn]</span>
+        </div>
+        <div class="grid-3">
+          <div class="goal-card">
+            <div class="goal-icon">🗂️</div>
+            <h4>[Mục tiêu 1]</h4>
+            <p>[Mô tả ngắn mục tiêu lưu trữ và chia sẻ sản phẩm học tập của bạn...]</p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-icon">🧩</div>
+            <h4>[Mục tiêu 2]</h4>
+            <p>[Mô tả mục tiêu ghi lại quy trình làm bài và những bài học rút ra...]</p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-icon">✨</div>
+            <h4>[Mục tiêu 3]</h4>
+            <p>[Mô tả dấu ấn cá nhân và cách gắn với chuyên ngành học...]</p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-icon">🖱️</div>
+            <h4>[Mục tiêu 4]</h4>
+            <p>[Mô tả trải nghiệm tương tác bạn muốn người xem cảm nhận...]</p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-icon">🧭</div>
+            <h4>[Mục tiêu 5]</h4>
+            <p>[Mô tả mục tiêu tự đánh giá sự tiến bộ qua từng chương...]</p>
+          </div>
+          <div class="goal-card">
+            <div class="goal-icon">💌</div>
+            <h4>[Mục tiêu 6]</h4>
+            <p>[Mô tả dự định phát triển và cập nhật portfolio trong tương lai...]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-gap reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Bản đồ nhanh 6 chặng thực hành</h2>
+          <button class="btn btn-ghost btn-sm" data-nav="du-an">Xem trang tổng quan Dự án →</button>
+        </div>
+        <div class="mini-roadmap">
+          <button class="roadmap-node" data-nav="bai-1"><span class="roadmap-num">1</span><strong>Tệp tin &amp; thư mục</strong><span>[Tóm tắt ngắn]</span></button>
+          <button class="roadmap-node" data-nav="bai-2"><span class="roadmap-num">2</span><strong>Nguồn học thuật</strong><span>[Tóm tắt ngắn]</span></button>
+          <button class="roadmap-node" data-nav="bai-3"><span class="roadmap-num">3</span><strong>Kỹ thuật Prompt</strong><span>[Tóm tắt ngắn]</span></button>
+          <button class="roadmap-node" data-nav="bai-4"><span class="roadmap-num">4</span><strong>Hợp tác nhóm</strong><span>[Tóm tắt ngắn]</span></button>
+          <button class="roadmap-node" data-nav="bai-5"><span class="roadmap-num">5</span><strong>AI sáng tạo số</strong><span>[Tóm tắt ngắn]</span></button>
+          <button class="roadmap-node" data-nav="bai-6"><span class="roadmap-num">6</span><strong>AI có trách nhiệm</strong><span>[Tóm tắt ngắn]</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 2: DỰ ÁN (PROJECTS HUB)
+         ================================================================= -->
+    <section class="tab-page" id="page-du-an" data-page="du-an">
+      <div class="kraft-banner" style="padding:36px 34px;margin-bottom:26px;">
+        <img src="assets/sticker_stars.png" alt="" class="sticker float-b hide-mobile" style="width:100px;top:-30px;right:24px;--r:10deg;" />
+        <div class="hero-eyebrow">📚 Tổng quan 6 học phần thực hành</div>
+        <h1 class="script-title" style="margin-bottom:8px;">Trang Dự án</h1>
+        <p style="max-width:740px;color:#3D2812;font-size:0.98rem;background:rgba(255,253,247,0.78);padding:12px 16px;border-radius:16px;">
+          [Viết 1–2 câu giới thiệu ngắn cho trang tổng quan 6 bài tập. Bấm vào từng thẻ để mở chi tiết từng chương!]
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal" data-nav="bai-1">
+          <div class="project-thumb">
+            <div class="img-placeholder-box">🖼️ Ảnh bìa Bài 1<small>Thay bằng ảnh báo cáo/Hình ...</small></div>
+            <span class="project-thumb-badge">Bài 1 • Mục 1.4</span>
+          </div>
+          <div class="project-body">
+            <div class="project-chapter">Chương 1: Máy tính và các thiết bị ngoại vi</div>
+            <h3>Thao tác cơ bản với tệp tin và thư mục</h3>
+            <p>[Mô tả ngắn nội dung và sản phẩm Bài 1 của bạn...]</p>
+            <div class="project-meta"><span class="chip">[Số bước • Số ảnh]</span><span class="btn btn-primary btn-sm">Mở bài 1 →</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-nav="bai-2">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#1D4D8C,#4D8AD2);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;">
+            <div style="color:#FFFDF7;">
+              <div style="font-size:2.4rem;margin-bottom:6px;">🔎📚</div>
+              <div style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">[Chủ đề nghiên cứu Bài 2]</div>
+              <div style="font-size:0.84rem;opacity:0.9;margin-top:4px;">[Số lượng tài liệu đã thẩm định]</div>
+            </div>
+            <span class="project-thumb-badge">Bài 2 • Mục 2.4</span>
+          </div>
+          <div class="project-body">
+            <div class="project-chapter">Chương 2: Khai thác dữ liệu và thông tin</div>
+            <h3>Tìm kiếm và đánh giá thông tin học thuật</h3>
+            <p>[Mô tả ngắn chiến lược tìm kiếm và đánh giá nguồn tin của bạn...]</p>
+            <div class="project-meta"><span class="chip cream">[Số nguồn • Bộ lọc]</span><span class="btn btn-primary btn-sm">Mở bài 2 →</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-nav="bai-3">
+          <div class="project-thumb">
+            <div class="img-placeholder-box">🖼️ Ảnh bìa Bài 3<small>Thay bằng ảnh chụp Prompt</small></div>
+            <span class="project-thumb-badge">Bài 3 • Mục 3.4</span>
+          </div>
+          <div class="project-body">
+            <div class="project-chapter">Chương 3: Tổng quan về trí tuệ nhân tạo</div>
+            <h3>Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+            <p>[Mô tả ngắn chủ đề và số phiên bản prompt bạn đã thử nghiệm...]</p>
+            <div class="project-meta"><span class="chip">[Số prompt • Số tác vụ]</span><span class="btn btn-primary btn-sm">Mở bài 3 →</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-nav="bai-4">
+          <div class="project-thumb">
+            <div class="img-placeholder-box">🖼️ Ảnh bìa Bài 4<small>Thay bằng ảnh bảng Kanban / Drive</small></div>
+            <span class="project-thumb-badge">Bài 4 • Mục 4.4</span>
+          </div>
+          <div class="project-body">
+            <div class="project-chapter">Chương 4: Giao tiếp và hợp tác trong môi trường số</div>
+            <h3>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+            <p>[Mô tả ngắn đề tài nhóm và các công cụ cộng tác đã sử dụng...]</p>
+            <div class="project-meta"><span class="chip green">[Số công cụ • Minh chứng]</span><span class="btn btn-primary btn-sm">Mở bài 4 →</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-nav="bai-5">
+          <div class="project-thumb">
+            <div class="img-placeholder-box">🖼️ Ảnh bìa Bài 5<small>Thay bằng sản phẩm AI tạo sinh</small></div>
+            <span class="project-thumb-badge">Bài 5 • Mục 5.4</span>
+          </div>
+          <div class="project-body">
+            <div class="project-chapter">Chương 5: Sáng tạo nội dung số</div>
+            <h3>Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h3>
+            <p>[Mô tả ngắn sản phẩm infographic / bài viết / hình ảnh bạn đã làm...]</p>
+            <div class="project-meta"><span class="chip kraft">[Các công cụ AI đã dùng]</span><span class="btn btn-primary btn-sm">Mở bài 5 →</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-nav="bai-6">
+          <div class="project-thumb">
+            <div class="img-placeholder-box">🖼️ Ảnh bìa Bài 6<small>Thay bằng infographic nguyên tắc AI</small></div>
+            <span class="project-thumb-badge">Bài 6 • Mục 6.4</span>
+          </div>
+          <div class="project-body">
+            <div class="project-chapter">Chương 6: An toàn và liêm chính học thuật trong môi trường số</div>
+            <h3>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h3>
+            <p>[Mô tả ngắn bộ nguyên tắc cá nhân và nội dung đối chiếu của bạn...]</p>
+            <div class="project-meta"><span class="chip rose">[Số nguyên tắc • Self-check]</span><span class="btn btn-primary btn-sm">Mở bài 6 →</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 3: BÀI 1
+         ================================================================= -->
+    <section class="tab-page" id="page-bai-1" data-page="bai-1">
+      
+      <div class="ex-header">
+        <div class="ex-nav-bar">
+          <button class="btn btn-ghost btn-sm" data-nav="du-an">← Quay lại trang Dự án</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-cream btn-sm" data-nav="bai-2">Bài kế tiếp →</button></div>
+        </div>
+        <div class="ex-title-block">
+          <span class="ex-chapter-label">Chương 1 • Máy tính và các thiết bị ngoại vi • Bài tập 1 (mục 1.4)</span>
+          <h1>Thao tác cơ bản với tệp tin và thư mục</h1>
+          <p>[Viết 1–2 câu mô tả tóm tắt bài thực hành quản lý tệp tin và thư mục của bạn.]</p>
+        </div>
+      </div>
+      
+      <div class="drive-viewer reveal">
+        <div class="drive-toolbar">
+          <div class="drive-title">
+            <span class="drive-dots"><span></span><span></span><span></span></span>
+            <span>📄 Báo cáo gốc trên Google Drive — [MSSV] - [Ho va ten] - Bai 1.docx</span>
+          </div>
+          <div class="drive-actions">
+            <button class="btn btn-ghost btn-sm" data-drive-toggle="dv-1">Thu gọn / Mở rộng</button>
+            <button class="btn btn-cream btn-sm" data-drive-expand="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_1/preview" data-drive-label="[MSSV] - [Ho va ten] - Bai 1.docx">Toàn màn hình ⛶</button>
+            <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_1/view" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở trên Drive ↗</a>
+          </div>
+        </div>
+        <div class="drive-frame-wrap" id="dv-1">
+          <iframe class="lazy-drive" data-src="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_1/preview" src="about:blank" allow="autoplay" title="Bản xem trước báo cáo Bài 1"></iframe>
+        </div>
+        <div class="drive-hint">
+          <span>💡 Thay <code>DRIVE_FILE_ID_BAI_1</code> bằng File ID Google Drive công khai của bạn để hiện trình chiếu PDF/DOCX.</span>
+          <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_1/view" target="_blank" rel="noopener">Mở trực tiếp trên Google Drive →</a>
+        </div>
+      </div>
+      <div class="ex-meta-grid reveal">
+        <div class="ex-meta-card"><h3>🎯 Mục tiêu bài tập</h3><p>[Điền yêu cầu của bài tập và kỹ năng bạn muốn rèn luyện...]</p></div>
+        <div class="ex-meta-card"><h3>🛠️ Công cụ &amp; quy trình</h3><ul><li><strong>Công cụ:</strong> [Ví dụ: Windows File Explorer / Finder...]</li><li><strong>Thực hành:</strong> [Điền số bước &amp; thư mục gốc thực hành...]</li><li><strong>Phạm vi AI:</strong> [Ghi rõ có sử dụng AI hỗ trợ hay không...]</li></ul></div>
+        <div class="ex-meta-card"><h3>💡 Khó khăn &amp; bài học</h3><p><strong>Khó khăn:</strong> [Ghi khó khăn thực tế bạn gặp phải...]<br /><strong>Bài học:</strong> [Điều bạn rút ra sau khi hoàn thành...]</p></div>
+      </div>
+
+      <div class="cream-card reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Sơ đồ cây thư mục tương tác — Mẫu 12 bước</h2>
+          <span class="chip">Bấm từng bước để xem mô phỏng</span>
+        </div>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">[Hướng dẫn ngắn cho người xem — sửa mảng <code>B1_STEPS</code> trong thẻ <code>&lt;script&gt;</code> để điền nội dung và ảnh thật của bạn.]</p>
+        <div class="b1-step-pills" id="b1StepPills"></div>
+        <div class="b1-lab">
+          <div class="b1-tree-panel">
+            <div class="b1-win-bar"><span>📁 File Explorer (mô phỏng)</span><span id="b1StepCounter" style="font-size:0.78rem;opacity:0.85;">Bước 1/12</span></div>
+            <div id="b1TreeView"></div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.2);font-size:0.76rem;color:#C8DCF5;">
+              <div>🟢 Tạo mới / Khôi phục &nbsp; 🟡 Đổi tên / Sao chép &nbsp; 🔴 Xóa</div>
+            </div>
+          </div>
+          <div class="b1-detail-card" id="b1DetailCard"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-ghost btn-sm" id="b1PrevStep">← Bước trước</button>
+          <span class="hand-note" id="b1ProgressNote">Đã xem: 1 / 12 bước</span>
+          <button class="btn btn-primary btn-sm" id="b1NextStep">Bước tiếp theo →</button>
+        </div>
+      </div>
+
+      <div class="cobalt-card section-gap reveal">
+        <h3 class="display-title" style="color:#FFFDF7;font-size:1.3rem;margin-bottom:12px;">📏 Quy tắc tổ chức thư mục &amp; đặt tên tệp</h3>
+        <div class="grid-3">
+          <div style="background:rgba(255,253,247,0.12);border-radius:16px;padding:15px;"><strong style="color:var(--cream-200);display:block;margin-bottom:5px;">1. [Quy tắc 1]</strong><p style="font-size:0.88rem;">[Điền nguyên tắc chọn ổ đĩa / phân khu thư mục...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border-radius:16px;padding:15px;"><strong style="color:var(--cream-200);display:block;margin-bottom:5px;">2. [Quy tắc 2]</strong><p style="font-size:0.88rem;">[Điền mẫu đặt tên tệp không dấu / rõ nghĩa...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border-radius:16px;padding:15px;"><strong style="color:var(--cream-200);display:block;margin-bottom:5px;">3. [Quy tắc 3]</strong><p style="font-size:0.88rem;">[Điền các phím tắt thường dùng của bạn...]</p></div>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Thư viện ảnh chụp minh họa</h2>
+          <button class="btn btn-cream btn-sm" id="b1ToggleGallery">Thu gọn / Mở tất cả ảnh</button>
+        </div>
+        <div class="b1-gallery-grid" id="b1AllGallery"></div>
+      </div>
+      
+      <div class="ex-pager">
+        <span></span>
+        <button class="btn btn-cream btn-sm" data-nav="du-an">☰ Danh sách 6 bài</button>
+        <button class="btn btn-primary" data-nav="bai-2">Bài 2: Đánh giá nguồn học thuật →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 4: BÀI 2
+         ================================================================= -->
+    <section class="tab-page" id="page-bai-2" data-page="bai-2">
+      
+      <div class="ex-header">
+        <div class="ex-nav-bar">
+          <button class="btn btn-ghost btn-sm" data-nav="du-an">← Quay lại trang Dự án</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" data-nav="bai-1">← Bài trước</button><button class="btn btn-cream btn-sm" data-nav="bai-3">Bài kế tiếp →</button></div>
+        </div>
+        <div class="ex-title-block">
+          <span class="ex-chapter-label">Chương 2 • Khai thác dữ liệu và thông tin • Bài tập 2 (mục 2.4)</span>
+          <h1>Tìm kiếm và đánh giá thông tin học thuật</h1>
+          <p>Chủ đề nghiên cứu: “[Điền chủ đề nghiên cứu của bạn]” — tổng hợp chiến lược tìm kiếm và bảng thẩm định độ tin cậy tài liệu.</p>
+        </div>
+      </div>
+      
+      <div class="drive-viewer reveal">
+        <div class="drive-toolbar">
+          <div class="drive-title">
+            <span class="drive-dots"><span></span><span></span><span></span></span>
+            <span>📄 Báo cáo gốc trên Google Drive — [MSSV] - [Ho va ten] - Bai 2.docx</span>
+          </div>
+          <div class="drive-actions">
+            <button class="btn btn-ghost btn-sm" data-drive-toggle="dv-2">Thu gọn / Mở rộng</button>
+            <button class="btn btn-cream btn-sm" data-drive-expand="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_2/preview" data-drive-label="[MSSV] - [Ho va ten] - Bai 2.docx">Toàn màn hình ⛶</button>
+            <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_2/view" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở trên Drive ↗</a>
+          </div>
+        </div>
+        <div class="drive-frame-wrap" id="dv-2">
+          <iframe class="lazy-drive" data-src="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_2/preview" src="about:blank" allow="autoplay" title="Bản xem trước báo cáo Bài 2"></iframe>
+        </div>
+        <div class="drive-hint">
+          <span>💡 Thay <code>DRIVE_FILE_ID_BAI_2</code> bằng File ID Google Drive công khai của bạn để hiện trình chiếu PDF/DOCX.</span>
+          <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_2/view" target="_blank" rel="noopener">Mở trực tiếp trên Google Drive →</a>
+        </div>
+      </div>
+      <div class="ex-meta-grid reveal">
+        <div class="ex-meta-card"><h3>🎯 Mục tiêu bài tập</h3><p>[Điền mục tiêu tìm kiếm và đánh giá nguồn thông tin học thuật...]</p></div>
+        <div class="ex-meta-card"><h3>🛠️ Công cụ &amp; nguồn tra cứu</h3><ul><li>[Cơ sở dữ liệu 1 — ví dụ: Google Scholar, VJOL...]</li><li>[Tạp chí chuyên ngành...]</li><li>[Nhà xuất bản / cơ quan chính thống...]</li></ul></div>
+        <div class="ex-meta-card"><h3>💡 Khó khăn &amp; bài học</h3><p><strong>Khó khăn:</strong> [Ghi khó khăn khi sàng lọc nguồn...]<br /><strong>Bài học:</strong> [Bài học rút ra khi đánh giá độ tin cậy...]</p></div>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div class="cream-card">
+          <div class="section-heading" style="margin-bottom:10px;"><h2><span class="heading-dot"></span>Bối cảnh chủ đề nghiên cứu</h2></div>
+          <p style="font-size:0.93rem;color:var(--text-muted);margin-bottom:10px;">[Giới thiệu ngắn gọn bối cảnh, ý nghĩa và phạm vi chủ đề bạn chọn...]</p>
+          <div style="margin-top:16px;">
+            <strong style="font-size:0.88rem;color:var(--cobalt-700);display:block;margin-bottom:8px;">Các cụm từ khóa đã dùng (bấm để sao chép):</strong>
+            <div class="kw-cloud" id="b2Keywords"></div>
+          </div>
+        </div>
+
+        <div class="cobalt-card">
+          <h3 class="display-title" style="color:#FFFDF7;font-size:1.25rem;margin-bottom:10px;">⚙️ Gợi ý toán tử tìm kiếm nâng cao</h3>
+          <p style="font-size:0.88rem;color:#E6F1FC;margin-bottom:12px;">[Sửa mảng <code>B2_OPERATORS</code> trong script để thay bằng các câu truy vấn thực tế bạn đã dùng:]</p>
+          <div style="display:grid;gap:8px;" id="b2Operators"></div>
+        </div>
+      </div>
+
+      <div class="grid-2 section-gap reveal">
+        <div class="cream-card">
+          <div class="section-heading" style="margin-bottom:12px;"><h2><span class="heading-dot"></span>5 tiêu chí thẩm định mỗi tài liệu</h2></div>
+          <div style="display:grid;gap:10px;">
+            <div class="soft-note" style="padding:11px 14px;"><strong>1. Tác giả:</strong> [Mô tả tiêu chí đánh giá tác giả...]</div>
+            <div class="soft-note" style="padding:11px 14px;"><strong>2. Cơ quan xuất bản:</strong> [Mô tả tiêu chí nhà xuất bản / tạp chí...]</div>
+            <div class="soft-note" style="padding:11px 14px;"><strong>3. Phương pháp nghiên cứu:</strong> [Mô tả tiêu chí kiểm tra phương pháp...]</div>
+            <div class="soft-note" style="padding:11px 14px;"><strong>4. Trích dẫn:</strong> [Mô tả tiêu chí đối chiếu nguồn dẫn...]</div>
+            <div class="soft-note" style="padding:11px 14px;"><strong>5. Tính cập nhật:</strong> [Mô tả tiêu chí thời gian xuất bản...]</div>
+          </div>
+        </div>
+
+        <div class="cream-card">
+          <div class="section-heading" style="margin-bottom:12px;"><h2><span class="heading-dot"></span>Bức tranh phân bổ tài liệu</h2></div>
+          <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">[Cập nhật thuộc tính <code>data-width</code> và số lượng tương ứng với bộ nguồn thật của bạn:]</p>
+          <div style="margin-bottom:18px;">
+            <strong style="font-size:0.84rem;color:var(--cobalt-700);display:block;margin-bottom:8px;">Theo loại nguồn</strong>
+            <div class="bar-row"><span>Bài báo khoa học</span><div class="bar-track"><div class="bar-fill" data-width="40"></div></div><strong>[x / 10]</strong></div>
+            <div class="bar-row"><span>Sách nghiên cứu</span><div class="bar-track"><div class="bar-fill" data-width="30" style="background:linear-gradient(90deg,#D8B792,#A87748);"></div></div><strong>[y / 10]</strong></div>
+            <div class="bar-row"><span>Nguồn chính thống</span><div class="bar-track"><div class="bar-fill" data-width="30" style="background:linear-gradient(90deg,#61B585,#2F7D52);"></div></div><strong>[z / 10]</strong></div>
+          </div>
+          <div>
+            <strong style="font-size:0.84rem;color:var(--cobalt-700);display:block;margin-bottom:8px;">Theo mức độ tin cậy</strong>
+            <div class="bar-row"><span>Rất cao (10/10)</span><div class="bar-track"><div class="bar-fill" data-width="30" style="background:linear-gradient(90deg,#3E8E63,#1F613D);"></div></div><strong>[a nguồn]</strong></div>
+            <div class="bar-row"><span>Tốt (8/10)</span><div class="bar-track"><div class="bar-fill" data-width="50" style="background:linear-gradient(90deg,#5DA4E8,#23579C);"></div></div><strong>[b nguồn]</strong></div>
+            <div class="bar-row"><span>Cần xác minh</span><div class="bar-track"><div class="bar-fill" data-width="20" style="background:linear-gradient(90deg,#F1C15A,#C97A18);"></div></div><strong>[c nguồn]</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Kho thẩm định tài liệu học thuật (mẫu 10 thẻ)</h2>
+          <span class="chip cream" id="b2CountBadge">Hiển thị 0 / 0 nguồn</span>
+        </div>
+        <div class="filter-bar">
+          <input type="search" class="search-input" id="b2Search" placeholder="Tìm theo tên tài liệu, tác giả, tạp chí, năm..." />
+          <div class="pill-tabs" style="margin:0;" id="b2TypeFilters">
+            <button class="pill-tab is-active" data-type="all">Tất cả</button>
+            <button class="pill-tab" data-type="Bài báo khoa học">Bài báo</button>
+            <button class="pill-tab" data-type="Sách">Sách</button>
+            <button class="pill-tab" data-type="Nguồn thông tin chính thống">Chính thống</button>
+          </div>
+          <select id="b2Sort" class="search-input" style="flex:0 0 185px;">
+            <option value="order">Thứ tự báo cáo (1–10)</option>
+            <option value="scoreDesc">Độ tin cậy cao nhất</option>
+            <option value="scoreAsc">Cần lưu ý / xác minh trước</option>
+          </select>
+        </div>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">💡 Bấm vào từng thẻ tài liệu để mở chi tiết phương pháp, trích dẫn và liên kết gốc.</p>
+        <div id="b2SourceList"></div>
+      </div>
+
+      <div class="grid-3 section-gap reveal">
+        <div class="cream-card" style="border-top:5px solid #2F7D52;"><h3 class="display-title" style="font-size:1.1rem;color:#1F613D;margin-bottom:8px;">🟢 Nhóm độ tin cậy cao</h3><p style="font-size:0.89rem;color:var(--text-muted);">[Nhận xét chung về nhóm tài liệu uy tín nhất của bạn...]</p></div>
+        <div class="cream-card" style="border-top:5px solid #2E6CB8;"><h3 class="display-title" style="font-size:1.1rem;color:var(--cobalt-700);margin-bottom:8px;">🔵 Nhóm độ tin cậy khá cao</h3><p style="font-size:0.89rem;color:var(--text-muted);">[Nhận xét ưu/nhược điểm của nhóm nguồn cập nhật sự kiện...]</p></div>
+        <div class="cream-card" style="border-top:5px solid #C97A18;"><h3 class="display-title" style="font-size:1.1rem;color:#9A5A0F;margin-bottom:8px;">🟡 Nhóm cần dùng có chọn lọc</h3><p style="font-size:0.89rem;color:var(--text-muted);">[Lưu ý khi sử dụng các nguồn cũ hoặc cần xác minh thêm...]</p></div>
+      </div>
+      
+      <div class="ex-pager">
+        <button class="btn btn-ghost" data-nav="bai-1">← Bài 1: Tệp tin & thư mục</button>
+        <button class="btn btn-cream btn-sm" data-nav="du-an">☰ Danh sách 6 bài</button>
+        <button class="btn btn-primary" data-nav="bai-3">Bài 3: Viết Prompt hiệu quả →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 5: BÀI 3
+         ================================================================= -->
+    <section class="tab-page" id="page-bai-3" data-page="bai-3">
+      
+      <div class="ex-header">
+        <div class="ex-nav-bar">
+          <button class="btn btn-ghost btn-sm" data-nav="du-an">← Quay lại trang Dự án</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" data-nav="bai-2">← Bài trước</button><button class="btn btn-cream btn-sm" data-nav="bai-4">Bài kế tiếp →</button></div>
+        </div>
+        <div class="ex-title-block">
+          <span class="ex-chapter-label">Chương 3 • Tổng quan về trí tuệ nhân tạo • Bài tập 2 (mục 3.4)</span>
+          <h1>Viết Prompt hiệu quả cho các tác vụ học tập</h1>
+          <p>Chủ đề: “[Điền chủ đề thử nghiệm Prompt]” — so sánh các phiên bản prompt từ Cơ bản → Cải tiến → Nâng cao.</p>
+        </div>
+      </div>
+      
+      <div class="drive-viewer reveal">
+        <div class="drive-toolbar">
+          <div class="drive-title">
+            <span class="drive-dots"><span></span><span></span><span></span></span>
+            <span>📄 Báo cáo gốc trên Google Drive — [MSSV] - [Ho va ten] - Bai 3.docx</span>
+          </div>
+          <div class="drive-actions">
+            <button class="btn btn-ghost btn-sm" data-drive-toggle="dv-3">Thu gọn / Mở rộng</button>
+            <button class="btn btn-cream btn-sm" data-drive-expand="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_3/preview" data-drive-label="[MSSV] - [Ho va ten] - Bai 3.docx">Toàn màn hình ⛶</button>
+            <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_3/view" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở trên Drive ↗</a>
+          </div>
+        </div>
+        <div class="drive-frame-wrap" id="dv-3">
+          <iframe class="lazy-drive" data-src="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_3/preview" src="about:blank" allow="autoplay" title="Bản xem trước báo cáo Bài 3"></iframe>
+        </div>
+        <div class="drive-hint">
+          <span>💡 Thay <code>DRIVE_FILE_ID_BAI_3</code> bằng File ID Google Drive công khai của bạn để hiện trình chiếu PDF/DOCX.</span>
+          <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_3/view" target="_blank" rel="noopener">Mở trực tiếp trên Google Drive →</a>
+        </div>
+      </div>
+      <div class="ex-meta-grid reveal">
+        <div class="ex-meta-card"><h3>🎯 Mục tiêu bài tập</h3><p>[Điền mục tiêu thử nghiệm và so sánh các kỹ thuật viết prompt...]</p></div>
+        <div class="ex-meta-card"><h3>🛠️ Công cụ &amp; cách thử nghiệm</h3><ul><li><strong>Công cụ:</strong> [Tên công cụ AI bạn dùng]</li><li><strong>3 tác vụ:</strong> [Tác vụ 1], [Tác vụ 2], [Tác vụ 3]</li><li><strong>Kiểm soát so sánh:</strong> [Cách bạn giữ cùng nội dung lõi để đối chiếu]</li></ul></div>
+        <div class="ex-meta-card"><h3>💡 Khó khăn &amp; bài học</h3><p><strong>Khó khăn:</strong> [Ghi khó khăn khi AI trả lời lệch ý...]<br /><strong>Bài học:</strong> [Kinh nghiệm viết prompt bạn rút ra...]</p></div>
+      </div>
+
+      <div class="cream-card reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Phòng so sánh Prompt (3 tác vụ × 3 cấp độ)</h2>
+          <span class="chip">Sửa mảng B3_TASKS trong script</span>
+        </div>
+        <div class="pill-tabs" id="b3TaskTabs">
+          <button class="pill-tab is-active" data-task="0">1. [Tên tác vụ 1]</button>
+          <button class="pill-tab" data-task="1">2. [Tên tác vụ 2]</button>
+          <button class="pill-tab" data-task="2">3. [Tên tác vụ 3]</button>
+        </div>
+        <div id="b3TaskIntro" class="soft-note" style="margin-bottom:18px;font-size:0.92rem;"></div>
+        <div class="prompt-compare-grid" id="b3CompareGrid"></div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading"><h2><span class="heading-dot"></span>Bảng tổng hợp so sánh 3 cấp độ Prompt</h2></div>
+        <div class="table-scroll">
+          <table class="styled-table">
+            <thead><tr><th>Tác vụ</th><th>Prompt cơ bản</th><th>Prompt cải tiến</th><th>Prompt nâng cao</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. [Tác vụ 1]</strong></td><td>[Nhận xét prompt cơ bản...]</td><td>[Nhận xét prompt cải tiến...]</td><td>[Nhận xét prompt nâng cao...]</td></tr>
+              <tr><td><strong>2. [Tác vụ 2]</strong></td><td>[Nhận xét prompt cơ bản...]</td><td>[Nhận xét prompt cải tiến...]</td><td>[Nhận xét prompt nâng cao...]</td></tr>
+              <tr><td><strong>3. [Tác vụ 3]</strong></td><td>[Nhận xét prompt cơ bản...]</td><td>[Nhận xét prompt cải tiến...]</td><td>[Nhận xét prompt nâng cao...]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2 section-gap reveal">
+        <div class="cream-card">
+          <h3 class="display-title" style="font-size:1.22rem;margin-bottom:10px;">🔎 Ưu điểm &amp; giới hạn của AI</h3>
+          <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:10px;">[Phân tích vì sao prompt có bối cảnh &amp; tiêu chí rõ lại cho kết quả tốt hơn...]</p>
+          <p style="font-size:0.92rem;color:var(--text-muted);">[Nêu ưu điểm thực tế và những điểm bạn vẫn phải tự kiểm chứng lại...]</p>
+        </div>
+        <div class="cobalt-card">
+          <h3 class="display-title" style="color:#FFFDF7;font-size:1.22rem;margin-bottom:12px;">✨ Các nguyên tắc viết Prompt bạn rút ra</h3>
+          <ol style="padding-left:20px;display:grid;gap:7px;font-size:0.89rem;color:#F0F6FF;">
+            <li>[Nguyên tắc 1: Xác định rõ nhiệm vụ và mục tiêu]</li>
+            <li>[Nguyên tắc 2: Cung cấp bối cảnh và đối tượng đọc]</li>
+            <li>[Nguyên tắc 3: Quy định cấu trúc và độ dài đầu ra]</li>
+            <li>[Nguyên tắc 4: Chia yêu cầu phức tạp thành từng bước]</li>
+            <li>[Nguyên tắc 5: Đưa ví dụ mẫu khi cần thiết]</li>
+            <li>[Nguyên tắc 6: Luôn kiểm chứng lại độ chính xác thông tin]</li>
+          </ol>
+        </div>
+      </div>
+      
+      <div class="ex-pager">
+        <button class="btn btn-ghost" data-nav="bai-2">← Bài 2: Đánh giá nguồn học thuật</button>
+        <button class="btn btn-cream btn-sm" data-nav="du-an">☰ Danh sách 6 bài</button>
+        <button class="btn btn-primary" data-nav="bai-4">Bài 4: Hợp tác nhóm trực tuyến →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 6: BÀI 4
+         ================================================================= -->
+    <section class="tab-page" id="page-bai-4" data-page="bai-4">
+      
+      <div class="ex-header">
+        <div class="ex-nav-bar">
+          <button class="btn btn-ghost btn-sm" data-nav="du-an">← Quay lại trang Dự án</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" data-nav="bai-3">← Bài trước</button><button class="btn btn-cream btn-sm" data-nav="bai-5">Bài kế tiếp →</button></div>
+        </div>
+        <div class="ex-title-block">
+          <span class="ex-chapter-label">Chương 4 • Giao tiếp và hợp tác trong môi trường số • Bài tập 3 (mục 4.4)</span>
+          <h1>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h1>
+          <p>Đề tài nhóm: “[Điền đề tài dự án nhóm]” — trình bày hệ sinh thái công cụ, tiến độ, tương tác và quy tắc phối hợp.</p>
+        </div>
+      </div>
+      
+      <div class="drive-viewer reveal">
+        <div class="drive-toolbar">
+          <div class="drive-title">
+            <span class="drive-dots"><span></span><span></span><span></span></span>
+            <span>📄 Báo cáo gốc trên Google Drive — [MSSV] - [Ho va ten] - Bai 4.docx</span>
+          </div>
+          <div class="drive-actions">
+            <button class="btn btn-ghost btn-sm" data-drive-toggle="dv-4">Thu gọn / Mở rộng</button>
+            <button class="btn btn-cream btn-sm" data-drive-expand="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_4/preview" data-drive-label="[MSSV] - [Ho va ten] - Bai 4.docx">Toàn màn hình ⛶</button>
+            <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_4/view" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở trên Drive ↗</a>
+          </div>
+        </div>
+        <div class="drive-frame-wrap" id="dv-4">
+          <iframe class="lazy-drive" data-src="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_4/preview" src="about:blank" allow="autoplay" title="Bản xem trước báo cáo Bài 4"></iframe>
+        </div>
+        <div class="drive-hint">
+          <span>💡 Thay <code>DRIVE_FILE_ID_BAI_4</code> bằng File ID Google Drive công khai của bạn để hiện trình chiếu PDF/DOCX.</span>
+          <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_4/view" target="_blank" rel="noopener">Mở trực tiếp trên Google Drive →</a>
+        </div>
+      </div>
+      <div class="ex-meta-grid reveal">
+        <div class="ex-meta-card"><h3>🎯 Mục tiêu bài tập</h3><p>[Điền mục tiêu quản lý dự án nhóm và phối hợp trực tuyến...]</p></div>
+        <div class="ex-meta-card"><h3>🛠️ Hệ sinh thái công cụ</h3><ul><li><strong>[Công cụ 1]:</strong> [Vai trò quản lý tác vụ]</li><li><strong>[Công cụ 2]:</strong> [Vai trò soạn thảo chung]</li><li><strong>[Công cụ 3]:</strong> [Vai trò lưu trữ tài nguyên]</li><li><strong>[Công cụ 4]:</strong> [Vai trò giao tiếp nhanh]</li></ul></div>
+        <div class="ex-meta-card"><h3>💡 Khó khăn &amp; bài học</h3><p><strong>Khó khăn:</strong> [Ghi khó khăn khi làm việc nhóm...]<br /><strong>Bài học:</strong> [Bài học điều phối &amp; giao tiếp...]</p></div>
+      </div>
+
+      <div class="cream-card reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Hệ sinh thái 4 công cụ hợp tác trực tuyến</h2>
+          <span class="chip green">Bấm từng công cụ để xem mô tả</span>
+        </div>
+        <div class="eco-grid" id="b4EcoGrid">
+          <button class="eco-node is-active" data-eco="tool1"><div style="font-size:1.7rem;">📋</div><strong>[Công cụ 1]</strong><small>[Vai trò] ([điểm]/10)</small></button>
+          <button class="eco-node" data-eco="tool2"><div style="font-size:1.7rem;">📝</div><strong>[Công cụ 2]</strong><small>[Vai trò] ([điểm]/10)</small></button>
+          <button class="eco-node" data-eco="tool3"><div style="font-size:1.7rem;">☁️</div><strong>[Công cụ 3]</strong><small>[Vai trò] ([điểm]/10)</small></button>
+          <button class="eco-node" data-eco="tool4"><div style="font-size:1.7rem;">💬</div><strong>[Công cụ 4]</strong><small>[Vai trò] ([điểm]/10)</small></button>
+        </div>
+        <div id="b4EcoDetail" class="soft-note" style="padding:18px 20px;"></div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Bảng Kanban mô phỏng nhiệm vụ cá nhân</h2>
+          <span class="chip">Tài khoản: [Tên hiển thị] ([@username])</span>
+        </div>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">Sửa mảng <code>B4_TASKS</code> để hiển thị đúng danh sách công việc và tiến độ của bạn. Bấm vào từng thẻ để xem mô tả chi tiết!</p>
+        <div class="kanban-board" id="b4Kanban"></div>
+        <div id="b4TaskPopup" class="soft-note" style="margin-top:14px;font-size:0.9rem;display:none;"></div>
+        <div class="grid-2" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));" id="b4TrelloGallery"></div>
+      </div>
+
+      <div class="grid-2 section-gap reveal">
+        <div class="cream-card">
+          <div class="section-heading" style="margin-bottom:12px;"><h2><span class="heading-dot"></span>Các lần cập nhật tiến độ chính thức</h2></div>
+          <div style="display:grid;gap:10px;">
+            <div class="soft-note" style="padding:12px 15px;"><strong style="color:var(--cobalt-700);">Lần 1 • [Công cụ]</strong><p style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">[Mô tả thao tác cập nhật lần 1...]</p></div>
+            <div class="soft-note" style="padding:12px 15px;"><strong style="color:var(--cobalt-700);">Lần 2 • [Công cụ]</strong><p style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">[Mô tả thao tác cập nhật lần 2...]</p></div>
+            <div class="soft-note" style="padding:12px 15px;"><strong style="color:var(--cobalt-700);">Lần 3 • [Công cụ]</strong><p style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">[Mô tả thao tác cập nhật lần 3...]</p></div>
+            <div class="soft-note" style="padding:12px 15px;"><strong style="color:var(--cobalt-700);">Lần 4 • [Công cụ]</strong><p style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">[Mô tả thao tác cập nhật lần 4...]</p></div>
+          </div>
+        </div>
+        <div class="cream-card">
+          <div class="section-heading" style="margin-bottom:12px;"><h2><span class="heading-dot"></span>Minh chứng đồng tác giả &amp; giao tiếp</h2></div>
+          <div id="b4CollabGallery" style="display:grid;gap:12px;"></div>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Nhật ký tương tác &amp; hỗ trợ nhóm</h2>
+          <div class="pill-tabs" style="margin:0;" id="b4LogFilters">
+            <button class="pill-tab is-active" data-plat="all">Tất cả</button>
+            <button class="pill-tab" data-plat="Kênh chat">Kênh chat</button>
+            <button class="pill-tab" data-plat="Soạn thảo">Soạn thảo</button>
+            <button class="pill-tab" data-plat="Lưu trữ">Lưu trữ</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="styled-table">
+            <thead><tr><th style="width:70px;">Lượt</th><th style="width:140px;">Nền tảng</th><th>Nội dung tương tác &amp; hỗ trợ thành viên</th></tr></thead>
+            <tbody id="b4LogBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2 section-gap reveal">
+        <div class="cream-card">
+          <div class="section-heading" style="margin-bottom:10px;"><h2><span class="heading-dot"></span>Cấu trúc cây thư mục nhóm (Drive)</h2></div>
+          <div style="background:#1B2C44;color:#EAF3FF;border-radius:18px;padding:16px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.8rem;line-height:1.8;overflow-x:auto;">
+            <div>📁 <strong>My Drive / [TÊN DỰ ÁN NHÓM]</strong></div>
+            <div>├── 📁 01. [Tài liệu tham khảo]/</div>
+            <div>│&nbsp;&nbsp; └── 📁 01.1_[Thư mục con]/</div>
+            <div>├── 📁 02. [Biên bản họp nhóm]/</div>
+            <div>│&nbsp;&nbsp; └── 📁 02.1_[Thư mục con]/</div>
+            <div>├── 📁 03. [Bản thảo nội dung]/</div>
+            <div>│&nbsp;&nbsp; └── 📁 03.1_[Thư mục con]/</div>
+            <div>└── 📁 04. [Sản phẩm hoàn thiện]/</div>
+            <div>&nbsp;&nbsp;&nbsp; └── 📁 04.1_[Thư mục con]/</div>
+          </div>
+        </div>
+
+        <div class="cream-card" style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <h3 class="display-title" style="font-size:1.18rem;margin-bottom:6px;">🏷️ Bộ tạo tên tệp theo quy chuẩn nhóm</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted);">Công thức mẫu: <code>[MãNhóm]_[TênDựÁn]_[HạngMục]_[PhiênBản]_[Ngày].[Đuôi]</code></p>
+            <div class="formula-grid">
+              <input id="fnGroup" value="NhomXX" aria-label="Mã nhóm" />
+              <input id="fnProj" value="TenDuAn" aria-label="Tên dự án" />
+              <input id="fnPart" value="HangMuc" aria-label="Hạng mục" />
+              <input id="fnVer" value="v1.0" aria-label="Phiên bản" />
+              <select id="fnExt" aria-label="Định dạng">
+                <option value="docx">.docx</option>
+                <option value="pdf">.pdf</option>
+                <option value="pptx">.pptx</option>
+              </select>
+            </div>
+            <div class="formula-preview">
+              <span id="fnResult">NhomXX_TenDuAn_HangMuc_v1.0_YYYYMMDD.docx</span>
+              <button class="btn btn-cream btn-sm" id="fnCopyBtn">Sao chép</button>
+            </div>
+          </div>
+          <div>
+            <h3 class="display-title" style="font-size:1.14rem;margin-bottom:8px;">👥 Ma trận phân quyền truy cập</h3>
+            <div class="table-scroll">
+              <table class="styled-table" style="min-width:380px;font-size:0.82rem;">
+                <thead><tr><th>Vai trò</th><th>Phạm vi</th><th>Quyền</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>[Quản trị nhóm]</strong></td><td>[Toàn bộ thư mục]</td><td><span class="chip blue-solid">Owner</span></td></tr>
+                  <tr><td><strong>[Thành viên nhóm]</strong></td><td>[Thư mục bản thảo]</td><td><span class="chip green">Editor</span></td></tr>
+                  <tr><td><strong>[Thành viên nhóm]</strong></td><td>[Thư mục sản phẩm cuối]</td><td><span class="chip">Viewer</span></td></tr>
+                  <tr><td><strong>[Giảng viên]</strong></td><td>[Báo cáo &amp; sản phẩm cuối]</td><td><span class="chip cream">Viewer / Commenter</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading"><h2><span class="heading-dot"></span>3 thách thức thực tế khi làm việc nhóm &amp; cách tháo gỡ</h2></div>
+        <div class="accordion-item open">
+          <button class="accordion-btn"><span>1. [Thách thức 1 — ví dụ: lệch tiến độ]</span><span>▾</span></button>
+          <div class="accordion-body"><p style="margin-bottom:8px;"><strong>Bối cảnh:</strong> [Mô tả tình huống...]</p><p><strong>Giải pháp:</strong> [Mô tả cách bạn xử lý...]</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn"><span>2. [Thách thức 2 — ví dụ: xung đột nội dung]</span><span>▾</span></button>
+          <div class="accordion-body"><p style="margin-bottom:8px;"><strong>Bối cảnh:</strong> [Mô tả tình huống...]</p><p><strong>Giải pháp:</strong> [Mô tả cách bạn xử lý...]</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn"><span>3. [Thách thức 3 — ví dụ: trôi tin nhắn]</span><span>▾</span></button>
+          <div class="accordion-body"><p style="margin-bottom:8px;"><strong>Bối cảnh:</strong> [Mô tả tình huống...]</p><p><strong>Giải pháp:</strong> [Mô tả cách bạn xử lý...]</p></div>
+        </div>
+      </div>
+
+      <div class="cobalt-card section-gap reveal">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <h3 class="display-title" style="color:#FFFDF7;font-size:1.3rem;margin-bottom:10px;">📊 Chấm điểm trải nghiệm 4 công cụ</h3>
+            <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 1]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#7AD6A1);"></div></div><strong>[x/10]</strong></div>
+            <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 2]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#8BC4F5);"></div></div><strong>[x/10]</strong></div>
+            <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 3]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#8BC4F5);"></div></div><strong>[x/10]</strong></div>
+            <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 4]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#E3B786);"></div></div><strong>[x/10]</strong></div>
+          </div>
+          <div style="background:rgba(255,253,247,0.12);border-radius:18px;padding:18px;">
+            <strong style="color:var(--cream-200);display:block;margin-bottom:8px;">Bài học rút ra sau dự án nhóm:</strong>
+            <ol style="padding-left:18px;display:grid;gap:7px;font-size:0.89rem;color:#F0F6FF;">
+              <li>[Bài học 1...]</li>
+              <li>[Bài học 2...]</li>
+              <li>[Bài học 3...]</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      
+      <div class="ex-pager">
+        <button class="btn btn-ghost" data-nav="bai-3">← Bài 3: Viết Prompt hiệu quả</button>
+        <button class="btn btn-cream btn-sm" data-nav="du-an">☰ Danh sách 6 bài</button>
+        <button class="btn btn-primary" data-nav="bai-5">Bài 5: AI sáng tạo nội dung →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 7: BÀI 5
+         ================================================================= -->
+    <section class="tab-page" id="page-bai-5" data-page="bai-5">
+      
+      <div class="ex-header">
+        <div class="ex-nav-bar">
+          <button class="btn btn-ghost btn-sm" data-nav="du-an">← Quay lại trang Dự án</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" data-nav="bai-4">← Bài trước</button><button class="btn btn-cream btn-sm" data-nav="bai-6">Bài kế tiếp →</button></div>
+        </div>
+        <div class="ex-title-block">
+          <span class="ex-chapter-label">Chương 5 • Sáng tạo nội dung số • Bài tập 2 (mục 5.4)</span>
+          <h1>Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h1>
+          <p>[Giới thiệu chủ đề sản phẩm nội dung số (infographic / video / bài viết / hình ảnh) và các công cụ AI bạn đã phối hợp.]</p>
+        </div>
+      </div>
+      
+      <div class="drive-viewer reveal">
+        <div class="drive-toolbar">
+          <div class="drive-title">
+            <span class="drive-dots"><span></span><span></span><span></span></span>
+            <span>📄 Báo cáo gốc trên Google Drive — [MSSV] - [Ho va ten] - Bai 5.docx</span>
+          </div>
+          <div class="drive-actions">
+            <button class="btn btn-ghost btn-sm" data-drive-toggle="dv-5">Thu gọn / Mở rộng</button>
+            <button class="btn btn-cream btn-sm" data-drive-expand="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_5/preview" data-drive-label="[MSSV] - [Ho va ten] - Bai 5.docx">Toàn màn hình ⛶</button>
+            <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_5/view" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở trên Drive ↗</a>
+          </div>
+        </div>
+        <div class="drive-frame-wrap" id="dv-5">
+          <iframe class="lazy-drive" data-src="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_5/preview" src="about:blank" allow="autoplay" title="Bản xem trước báo cáo Bài 5"></iframe>
+        </div>
+        <div class="drive-hint">
+          <span>💡 Thay <code>DRIVE_FILE_ID_BAI_5</code> bằng File ID Google Drive công khai của bạn để hiện trình chiếu PDF/DOCX.</span>
+          <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_5/view" target="_blank" rel="noopener">Mở trực tiếp trên Google Drive →</a>
+        </div>
+      </div>
+
+      <div class="subak-hero-banner reveal" style="margin-bottom:24px;">
+        <span class="chip cream" style="margin-bottom:10px;">✨ [Loại sản phẩm • Chủ đề]</span>
+        <h2 class="display-title" style="color:#FFFFFF;font-size:clamp(1.4rem,3vw,2rem);margin-bottom:8px;">[Tiêu đề sản phẩm nội dung số của bạn]</h2>
+        <p style="font-size:0.96rem;color:rgba(255,253,247,0.94);max-width:860px;">[Mô tả ngắn 2–3 câu về bối cảnh chủ đề, thông điệp chính và đối tượng người xem mục tiêu.]</p>
+        <div class="subak-stats">
+          <div class="subak-stat"><strong>[Thông số 1]</strong><span>[Chú thích ngắn]</span></div>
+          <div class="subak-stat"><strong>[Thông số 2]</strong><span>[Chú thích ngắn]</span></div>
+          <div class="subak-stat"><strong>[Thông số 3]</strong><span>[Chú thích ngắn]</span></div>
+          <div class="subak-stat"><strong>[Số công cụ]</strong><span>[Tên công cụ AI]</span></div>
+        </div>
+      </div>
+
+      <div class="ex-meta-grid reveal">
+        <div class="ex-meta-card"><h3>🎯 Mục tiêu truyền thông</h3><p>[Điền mục tiêu truyền tải thông tin và kỹ năng sáng tạo số...]</p></div>
+        <div class="ex-meta-card">
+          <h3>⚖️ Tỷ lệ đóng góp thực tế</h3>
+          <p>[Ghi rõ phần nào bạn tự nghiên cứu/chỉnh sửa, phần nào AI hỗ trợ phác thảo.]</p>
+          <div class="split-meter"><div class="split-human">Sinh viên: [%]</div><div class="split-ai">AI nền: [%]</div></div>
+        </div>
+        <div class="ex-meta-card"><h3>💡 Khó khăn &amp; bài học</h3><p><strong>Khó khăn:</strong> [Lỗi AI hoặc khâu chỉnh sửa khó nhất...]<br /><strong>Bài học:</strong> [Điều bạn rút ra...]</p></div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading"><h2><span class="heading-dot"></span>3 trụ cột nội dung chính</h2><span class="chip green">Bấm vào từng thẻ để xem chi tiết</span></div>
+        <div class="triad-grid" id="b5Triad">
+          <button class="triad-card is-active" data-tri="0"><div style="font-size:2rem;margin-bottom:6px;">🧩</div><strong style="color:#8F4F24;font-family:var(--font-display);font-size:1.1rem;">[Trụ cột 1]</strong><small style="display:block;color:var(--text-muted);">[Phụ đề ngắn]</small></button>
+          <button class="triad-card" data-tri="1"><div style="font-size:2rem;margin-bottom:6px;">💡</div><strong style="color:#2E7A52;font-family:var(--font-display);font-size:1.1rem;">[Trụ cột 2]</strong><small style="display:block;color:var(--text-muted);">[Phụ đề ngắn]</small></button>
+          <button class="triad-card" data-tri="2"><div style="font-size:2rem;margin-bottom:6px;">🌿</div><strong style="color:#236578;font-family:var(--font-display);font-size:1.1rem;">[Trụ cột 3]</strong><small style="display:block;color:var(--text-muted);">[Phụ đề ngắn]</small></button>
+        </div>
+        <div id="b5TriadDetail" class="soft-note" style="margin-top:14px;background:linear-gradient(135deg,#EDF7F0,#FFFDF8);border-color:#A8DCBC;"></div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading"><h2><span class="heading-dot"></span>Nhật ký 3 giai đoạn phối hợp AI</h2><span class="chip kraft">Prompt → Đầu ra → Sửa thủ công</span></div>
+        <div class="pill-tabs" id="b5StageTabs">
+          <button class="pill-tab is-active" data-stage="s1">Giai đoạn 1: [Công cụ văn bản]</button>
+          <button class="pill-tab" data-stage="s2">Giai đoạn 2: [Công cụ hình ảnh]</button>
+          <button class="pill-tab" data-stage="s3">Giai đoạn 3: [Công cụ dàn trang]</button>
+        </div>
+        <div id="b5StagePanel"></div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading"><h2><span class="heading-dot"></span>Bảng so sánh các công cụ AI đã sử dụng</h2></div>
+        <div class="table-scroll">
+          <table class="styled-table">
+            <thead><tr><th>Tiêu chí</th><th>[Công cụ AI 1]</th><th>[Công cụ AI 2]</th><th>[Công cụ AI 3]</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Vai trò trong dự án</strong></td><td>[Điền...]</td><td>[Điền...]</td><td>[Điền...]</td></tr>
+              <tr><td><strong>Điểm mạnh nổi bật</strong></td><td>[Điền...]</td><td>[Điền...]</td><td>[Điền...]</td></tr>
+              <tr><td><strong>Hạn chế &amp; lỗi gặp phải</strong></td><td>[Điền...]</td><td>[Điền...]</td><td>[Điền...]</td></tr>
+              <tr><td><strong>Mức độ tự biên tập</strong></td><td>[Điền...]</td><td>[Điền...]</td><td>[Điền...]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading"><h2><span class="heading-dot"></span>Sản phẩm hoàn thiện (với điểm soi tương tác 1–4)</h2><span class="chip cream">Bấm số 1–4 để xem mô tả từng phân khu</span></div>
+        <div class="grid-2" style="align-items:center;">
+          <div class="hotspot-stage">
+            <div class="img-placeholder-box tall">🖼️ Sản phẩm hoàn thiện Bài 5<small>Thay bằng file ảnh/infographic cuối của bạn</small></div>
+            <button class="hotspot-pin is-active" data-pin="0" style="top:34%;left:26%;" aria-label="Phân khu 1">1</button>
+            <button class="hotspot-pin" data-pin="1" style="top:34%;left:74%;" aria-label="Phân khu 2">2</button>
+            <button class="hotspot-pin" data-pin="2" style="top:60%;left:26%;" aria-label="Phân khu 3">3</button>
+            <button class="hotspot-pin" data-pin="3" style="top:60%;left:74%;" aria-label="Phân khu 4">4</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div id="b5HotspotCard" class="soft-note" style="padding:20px 22px;background:linear-gradient(135deg,#F1F7F1,#FFFDF8);border-color:#A8D7B2;"></div>
+            <div style="font-size:0.9rem;color:var(--text-muted);">[Chia sẻ thêm về bảng màu, kiểu chữ và điểm bạn ưng nhất ở sản phẩm hoàn thiện.]</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="ex-pager">
+        <button class="btn btn-ghost" data-nav="bai-4">← Bài 4: Hợp tác nhóm trực tuyến</button>
+        <button class="btn btn-cream btn-sm" data-nav="du-an">☰ Danh sách 6 bài</button>
+        <button class="btn btn-primary" data-nav="bai-6">Bài 6: AI có trách nhiệm →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 8: BÀI 6
+         ================================================================= -->
+    <section class="tab-page" id="page-bai-6" data-page="bai-6">
+      
+      <div class="ex-header">
+        <div class="ex-nav-bar">
+          <button class="btn btn-ghost btn-sm" data-nav="du-an">← Quay lại trang Dự án</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" data-nav="bai-5">← Bài trước</button></div>
+        </div>
+        <div class="ex-title-block">
+          <span class="ex-chapter-label">Chương 6 • An toàn và liêm chính học thuật trong môi trường số • Bài tập 4 (mục 6.4)</span>
+          <h1>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h1>
+          <p>[Giới thiệu tóm tắt nghiên cứu chính sách, thực hành phản biện AI và bộ nguyên tắc cá nhân của bạn.]</p>
+        </div>
+      </div>
+      
+      <div class="drive-viewer reveal">
+        <div class="drive-toolbar">
+          <div class="drive-title">
+            <span class="drive-dots"><span></span><span></span><span></span></span>
+            <span>📄 Báo cáo gốc trên Google Drive — [MSSV] - [Ho va ten] - Bai 6.docx</span>
+          </div>
+          <div class="drive-actions">
+            <button class="btn btn-ghost btn-sm" data-drive-toggle="dv-6">Thu gọn / Mở rộng</button>
+            <button class="btn btn-cream btn-sm" data-drive-expand="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_6/preview" data-drive-label="[MSSV] - [Ho va ten] - Bai 6.docx">Toàn màn hình ⛶</button>
+            <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_6/view" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở trên Drive ↗</a>
+          </div>
+        </div>
+        <div class="drive-frame-wrap" id="dv-6">
+          <iframe class="lazy-drive" data-src="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_6/preview" src="about:blank" allow="autoplay" title="Bản xem trước báo cáo Bài 6"></iframe>
+        </div>
+        <div class="drive-hint">
+          <span>💡 Thay <code>DRIVE_FILE_ID_BAI_6</code> bằng File ID Google Drive công khai của bạn để hiện trình chiếu PDF/DOCX.</span>
+          <a href="https://drive.google.com/file/d/DRIVE_FILE_ID_BAI_6/view" target="_blank" rel="noopener">Mở trực tiếp trên Google Drive →</a>
+        </div>
+      </div>
+      <div class="ex-meta-grid reveal">
+        <div class="ex-meta-card"><h3>🎯 Mục tiêu bài tập</h3><p>[Điền mục tiêu xây dựng bộ nguyên tắc dùng AI có trách nhiệm...]</p></div>
+        <div class="ex-meta-card"><h3>🛠️ Nội dung đã thực hiện</h3><ul><li>[Khảo sát &amp; đối chiếu chính sách AI giữa 2 trường/tổ chức]</li><li>[Thực hành prompt phản biện kiểm soát nguồn]</li><li>[Xây dựng bộ nguyên tắc cá nhân &amp; infographic]</li></ul></div>
+        <div class="ex-meta-card"><h3>💡 Khó khăn &amp; bài học</h3><p><strong>Khó khăn:</strong> [Điền...]<br /><strong>Bài học:</strong> [Điền...]</p></div>
+      </div>
+
+      <div class="cream-card reveal">
+        <div class="section-heading"><h2><span class="heading-dot"></span>So sánh định hướng sử dụng AI</h2></div>
+        <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:14px;">[Tóm tắt ngắn 2 nguồn chính sách hoặc trường đại học bạn chọn để đối chiếu...]</p>
+        <div class="table-scroll">
+          <table class="styled-table">
+            <thead><tr><th>Nội dung</th><th>[Trường / Nguồn 1]</th><th>[Trường / Nguồn 2]</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Đích đến</strong></td><td>[Điền...]</td><td>[Điền...]</td></tr>
+              <tr><td><strong>Cách tiếp cận</strong></td><td>[Điền...]</td><td>[Điền...]</td></tr>
+              <tr><td><strong>Liên hệ học tập / nghiên cứu</strong></td><td>[Điền...]</td><td>[Điền...]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading"><h2><span class="heading-dot"></span>Thực hành 3 Prompt phản biện</h2><span class="chip">Sửa mảng B6_PROMPTS</span></div>
+        <div class="pill-tabs" id="b6PromptTabs">
+          <button class="pill-tab is-active" data-bp="0">Prompt 1: [Tên bước 1]</button>
+          <button class="pill-tab" data-bp="1">Prompt 2: [Tên bước 2]</button>
+          <button class="pill-tab" data-bp="2">Prompt 3: [Tên bước 3]</button>
+        </div>
+        <div id="b6PromptPanel"></div>
+        <div style="margin-top:20px;">
+          <h3 class="display-title" style="font-size:1.15rem;margin-bottom:10px;">✏️ Nhật ký các điểm đã tự hiệu chỉnh</h3>
+          <div class="table-scroll">
+            <table class="styled-table">
+              <thead><tr><th style="width:180px;">Vấn đề phát hiện</th><th>Cách hiệu chỉnh</th></tr></thead>
+              <tbody>
+                <tr><td><strong>[Vấn đề 1]</strong></td><td>[Cách bạn sửa lại cho chính xác...]</td></tr>
+                <tr><td><strong>[Vấn đề 2]</strong></td><td>[Cách bạn sửa lại cho chính xác...]</td></tr>
+                <tr><td><strong>[Vấn đề 3]</strong></td><td>[Cách bạn sửa lại cho chính xác...]</td></tr>
+                <tr><td><strong>[Vấn đề 4]</strong></td><td>[Cách bạn sửa lại cho chính xác...]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading"><h2><span class="heading-dot"></span>Bộ 6 nguyên tắc cá nhân sử dụng AI có trách nhiệm</h2><span class="hand-note">Personal AI Code of Conduct</span></div>
+        <div class="principle-grid">
+          <div class="principle-card"><div class="p-num">1</div><h4 class="display-title" style="font-size:1.05rem;margin-bottom:6px;">[Nguyên tắc 1]</h4><p style="font-size:0.88rem;color:var(--text-muted);">[Giải thích ngắn gọn...]</p></div>
+          <div class="principle-card"><div class="p-num">2</div><h4 class="display-title" style="font-size:1.05rem;margin-bottom:6px;">[Nguyên tắc 2]</h4><p style="font-size:0.88rem;color:var(--text-muted);">[Giải thích ngắn gọn...]</p></div>
+          <div class="principle-card"><div class="p-num">3</div><h4 class="display-title" style="font-size:1.05rem;margin-bottom:6px;">[Nguyên tắc 3]</h4><p style="font-size:0.88rem;color:var(--text-muted);">[Giải thích ngắn gọn...]</p></div>
+          <div class="principle-card"><div class="p-num">4</div><h4 class="display-title" style="font-size:1.05rem;margin-bottom:6px;">[Nguyên tắc 4]</h4><p style="font-size:0.88rem;color:var(--text-muted);">[Giải thích ngắn gọn...]</p></div>
+          <div class="principle-card"><div class="p-num">5</div><h4 class="display-title" style="font-size:1.05rem;margin-bottom:6px;">[Nguyên tắc 5]</h4><p style="font-size:0.88rem;color:var(--text-muted);">[Giải thích ngắn gọn...]</p></div>
+          <div class="principle-card"><div class="p-num">6</div><h4 class="display-title" style="font-size:1.05rem;margin-bottom:6px;">[Nguyên tắc 6]</h4><p style="font-size:0.88rem;color:var(--text-muted);">[Giải thích ngắn gọn...]</p></div>
+        </div>
+      </div>
+
+      <div class="grid-2 section-gap reveal" style="align-items:start;">
+        <div class="cream-card">
+          <div class="section-heading" style="margin-bottom:10px;"><h2><span class="heading-dot"></span>Infographic: AI có trách nhiệm</h2></div>
+          <div class="fig-card" id="b6InfographicCard">
+            <div class="img-placeholder-box tall">🖼️ Infographic Bài 6<small>Thay bằng file infographic nguyên tắc AI của bạn</small></div>
+            <div class="fig-cap"><strong>Chú thích:</strong> [Điền tên infographic của bạn]</div>
+          </div>
+        </div>
+
+        <div class="cream-card">
+          <div class="section-heading" style="margin-bottom:10px;"><h2><span class="heading-dot"></span>Bảng tự kiểm nhanh trước khi nộp bài</h2><span class="chip green" id="b6CheckScore">0 / 6 đã tick</span></div>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">[Sửa mảng <code>B6_CHECKS</code> để cá nhân hóa danh sách kiểm tra của bạn:]</p>
+          <div id="b6Checklist"></div>
+          <div id="b6CheckMsg" class="soft-note" style="margin-top:12px;font-size:0.88rem;display:none;"></div>
+          <div style="margin-top:18px;padding-top:14px;border-top:1.5px dashed var(--sky-200);">
+            <strong style="font-size:0.88rem;color:var(--cobalt-700);display:block;margin-bottom:8px;">🔗 Các nguồn chính sách &amp; tài liệu tham khảo:</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <a class="chip" href="#" target="_blank" rel="noopener">[Nguồn 1] ↗</a>
+              <a class="chip" href="#" target="_blank" rel="noopener">[Nguồn 2] ↗</a>
+              <a class="chip" href="#" target="_blank" rel="noopener">[Nguồn 3] ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="ex-pager">
+        <button class="btn btn-ghost" data-nav="bai-5">← Bài 5: AI sáng tạo nội dung</button>
+        <button class="btn btn-cream btn-sm" data-nav="du-an">☰ Danh sách 6 bài</button>
+        <button class="btn btn-primary" data-nav="tong-ket">Trang Tổng kết & Cảm nhận →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 9: TỔNG KẾT (CONCLUSION)
+         ================================================================= -->
+    <section class="tab-page" id="page-tong-ket" data-page="tong-ket">
+      <div class="kraft-banner" style="padding:38px 34px;margin-bottom:26px;">
+        <img src="assets/sticker_bow.png" alt="" class="sticker float-a hide-mobile" style="width:108px;top:-38px;right:20px;--r:8deg;" />
+        <img src="assets/sticker_cloud.png" alt="" class="sticker float-c hide-mobile" style="width:140px;left:-32px;bottom:-30px;--r:-4deg;" />
+        <div class="hero-eyebrow">💌 Nhìn lại cả một chặng đường</div>
+        <h1 class="script-title" style="margin-bottom:10px;">Tổng kết</h1>
+        <p style="max-width:780px;color:#3D2812;font-size:1rem;background:rgba(255,253,247,0.82);padding:15px 18px;border-radius:18px;">
+          [Viết đoạn cảm nhận mở đầu tự nhiên về trải nghiệm thực hiện học phần và quá trình tự xây dựng cuốn Portfolio này.]
+        </p>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div class="cream-card" style="border-top:6px solid var(--sage-500);">
+          <div class="section-heading" style="margin-bottom:12px;"><h2>✨ Những thuận lợi</h2></div>
+          <ul style="padding-left:20px;display:grid;gap:10px;font-size:0.94rem;">
+            <li><strong>[Thuận lợi 1]:</strong> [Mô tả ngắn...]</li>
+            <li><strong>[Thuận lợi 2]:</strong> [Mô tả ngắn...]</li>
+            <li><strong>[Thuận lợi 3]:</strong> [Mô tả ngắn...]</li>
+          </ul>
+        </div>
+        <div class="cream-card" style="border-top:6px solid #D98A2B;">
+          <div class="section-heading" style="margin-bottom:12px;"><h2>🌧️ Những khó khăn đã gặp</h2></div>
+          <ul style="padding-left:20px;display:grid;gap:10px;font-size:0.94rem;">
+            <li><strong>[Khó khăn 1]:</strong> [Mô tả và cách vượt qua...]</li>
+            <li><strong>[Khó khăn 2]:</strong> [Mô tả và cách vượt qua...]</li>
+            <li><strong>[Khó khăn 3]:</strong> [Mô tả và cách vượt qua...]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cobalt-card section-gap reveal">
+        <h2 class="display-title" style="color:#FFFDF7;font-size:1.45rem;margin-bottom:16px;">🌟 Những kiến thức &amp; kỹ năng quan trọng nhất</h2>
+        <div class="grid-3">
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">1. [Kỹ năng 1]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">2. [Kỹ năng 2]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">3. [Kỹ năng 3]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">4. [Kỹ năng 4]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">5. [Kỹ năng 5]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">6. [Kỹ năng 6]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
+        </div>
+      </div>
+
+      <div class="grid-2 section-gap reveal">
+        <div class="cream-card">
+          <h3 class="display-title" style="font-size:1.25rem;margin-bottom:12px;">💙 Điều tâm đắc nhất &amp; bài học lớn</h3>
+          <p style="font-size:0.94rem;color:var(--text-main);margin-bottom:10px;">[Chia sẻ điều khiến bạn tự hào nhất trong toàn bộ portfolio...]</p>
+          <div class="soft-note"><strong style="color:var(--cobalt-700);">Hướng đi tiếp theo:</strong><p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;">[Dự định học tập hoặc phát triển cá nhân sau học phần...]</p></div>
+        </div>
+        <div class="cream-card">
+          <h3 class="display-title" style="font-size:1.25rem;margin-bottom:12px;">🤝 Minh bạch về công cụ AI đã sử dụng</h3>
+          <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:12px;">[Liệt kê trung thực từng công cụ AI và mục đích hỗ trợ trong quá trình làm bài:]</p>
+          <ul style="padding-left:18px;display:grid;gap:8px;font-size:0.9rem;">
+            <li><strong>[Công cụ AI 1]:</strong> [Mục đích sử dụng...]</li>
+            <li><strong>[Công cụ AI 2]:</strong> [Mục đích sử dụng...]</li>
+            <li><strong>[Công cụ AI 3]:</strong> [Mục đích sử dụng...]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal">
+        <div class="section-heading">
+          <h2><span class="heading-dot"></span>Đường dẫn nhanh tới cả 6 bài tập</h2>
+          <a href="https://drive.google.com/drive/folders/ID_THU_MUC_CUA_BAN" target="_blank" rel="noopener" class="btn btn-cream btn-sm">Mở thư mục Google Drive gốc ↗</a>
+        </div>
+        <div class="table-scroll">
+          <table class="styled-table">
+            <thead><tr><th>Bài</th><th>Chương &amp; Tên bài tập</th><th>Điểm nhấn sản phẩm</th><th>Đi tới trang</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bài 1</strong></td><td>Chương 1: Máy tính và các thiết bị ngoại vi — <em>Thao tác cơ bản với tệp tin và thư mục</em></td><td>[Tóm tắt điểm nhấn...]</td><td><button class="btn btn-primary btn-sm" data-nav="bai-1">Xem Bài 1</button></td></tr>
+              <tr><td><strong>Bài 2</strong></td><td>Chương 2: Khai thác dữ liệu và thông tin — <em>Tìm kiếm và đánh giá thông tin học thuật</em></td><td>[Tóm tắt điểm nhấn...]</td><td><button class="btn btn-primary btn-sm" data-nav="bai-2">Xem Bài 2</button></td></tr>
+              <tr><td><strong>Bài 3</strong></td><td>Chương 3: Tổng quan về trí tuệ nhân tạo — <em>Viết Prompt hiệu quả cho các tác vụ học tập</em></td><td>[Tóm tắt điểm nhấn...]</td><td><button class="btn btn-primary btn-sm" data-nav="bai-3">Xem Bài 3</button></td></tr>
+              <tr><td><strong>Bài 4</strong></td><td>Chương 4: Giao tiếp và hợp tác trong môi trường số — <em>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</em></td><td>[Tóm tắt điểm nhấn...]</td><td><button class="btn btn-primary btn-sm" data-nav="bai-4">Xem Bài 4</button></td></tr>
+              <tr><td><strong>Bài 5</strong></td><td>Chương 5: Sáng tạo nội dung số — <em>Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</em></td><td>[Tóm tắt điểm nhấn...]</td><td><button class="btn btn-primary btn-sm" data-nav="bai-5">Xem Bài 5</button></td></tr>
+              <tr><td><strong>Bài 6</strong></td><td>Chương 6: An toàn và liêm chính học thuật trong môi trường số — <em>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</em></td><td>[Tóm tắt điểm nhấn...]</td><td><button class="btn btn-primary btn-sm" data-nav="bai-6">Xem Bài 6</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cream-card section-gap reveal" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center;text-align:left;background:linear-gradient(135deg,#DCEFFD 0%,#FFF8DF 100%);">
+        <div class="polaroid" style="width:180px;--tilt:-3deg;padding:9px 9px 22px;">
+          <img src="assets/washi_3.png" alt="" class="washi-tape" style="width:86px;top:-13px;left:50%;transform:translateX(-50%) rotate(2deg);" />
+          <img src="avt.jpg" alt="[Họ và tên]" />
+          <div class="polaroid-caption">Cảm ơn bạn đã ghé xem!</div>
+        </div>
+        <div style="max-width:560px;">
+          <h2 class="script-title" style="margin-bottom:8px;">Cảm ơn bạn đã đọc đến đây!</h2>
+          <p style="font-size:0.96rem;color:var(--navy-800);margin-bottom:14px;">[Viết 1–2 câu lời cảm ơn ngắn gọn gửi đến giảng viên và người xem portfolio của bạn.]</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" data-nav="gioi-thieu">← Quay về Giới thiệu</button>
+            <button class="btn btn-cream btn-sm" data-nav="du-an">Xem lại 6 bài tập</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card">
+      <div>
+        <strong>[Họ và tên]</strong> • MSSV: <strong>[Mã sinh viên]</strong><br />
+        [Ngành học] — [Tên trường, Đại học]
+      </div>
+      <div style="text-align:right;">
+        Học phần: <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo</strong><br />
+        <span style="font-size:0.8rem;">Digital Portfolio cá nhân • Lưu trữ công khai trên GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Đóng">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-cap" id="lbCap"></div>
+    </div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Ảnh tiếp theo">›</button>
+  </div>
+
+  <!-- Fullscreen Drive Preview Modal -->
+  <div class="drive-modal" id="driveModal" role="dialog" aria-modal="true" aria-label="Xem toàn màn hình báo cáo">
+    <div class="drive-modal-box">
+      <div class="drive-toolbar">
+        <div class="drive-title"><span class="drive-dots"><span></span><span></span><span></span></span><span id="driveModalTitle">Xem báo cáo gốc</span></div>
+        <div class="drive-actions">
+          <a id="driveModalOpen" href="#" target="_blank" rel="noopener" class="btn btn-cream btn-sm">Mở tab mới ↗</a>
+          <button class="btn btn-primary btn-sm" id="driveModalClose">Đóng ✕</button>
+        </div>
+      </div>
+      <div id="driveModalBody" style="flex:1;display:flex;flex-direction:column;">
+        <iframe id="driveModalIframe" src="about:blank" title="Xem toàn màn hình báo cáo Google Drive" style="flex:1;border:0;width:100%;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-top" id="backTop" aria-label="Lên đầu trang">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* Helper: inline SVG placeholder card (avoids broken images before you drop in real screenshots) */
+    function phCard(label, cap) {
+      return `
+        <div class="fig-card" style="cursor:default;">
+          <div class="img-placeholder-box">🖼️ ${label}<small>Chèn ảnh vào thư mục ảnh báo cáo/</small></div>
+          <div class="fig-cap">${cap}</div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       SAMPLE DATA — BÀI 1 (thay bằng 12 bước & ảnh chụp thật của bạn)
+       ===================================================================== */
+    const B1_STEPS = Array.from({ length: 12 }, (_, idx) => {
+      const n = idx + 1;
+      return {
+        n,
+        title: `[Bước ${n}: Tên thao tác]`,
+        shortcut: '[Phím tắt / thao tác]',
+        desc: `[Mô tả ngắn gọn cách bạn thực hiện bước ${n} trên máy tính.]`,
+        imgs: [{ label: `Hình ${n}`, cap: `Chú thích ảnh bước ${n}` }],
+        tree: [
+          { t: '💾 [Ổ đĩa dữ liệu]', i: 0, s: '' },
+          { t: '📁 [ThucHanh_HoTen]', i: 1, s: n <= 4 ? 'active' : '', b: n === 3 ? 'Tạo mới' : '' },
+          { t: '📁 [ThuMucCon]', i: 2, s: n === 7 ? 'new' : '' },
+          { t: `📄 [TepTin_Buoc${n}.txt]`, i: 2, s: n >= 10 ? 'del' : 'mod' }
+        ]
+      };
+    });
+
+    /* =====================================================================
+       SAMPLE DATA — BÀI 2 (thay bằng từ khóa, toán tử & 10 nguồn của bạn)
+       ===================================================================== */
+    const B2_KEYWORDS = [
+      '“[Từ khóa tìm kiếm 1]”',
+      '“[Từ khóa tìm kiếm 2]”',
+      '“[Từ khóa tìm kiếm 3]”',
+      '“[Từ khóa tìm kiếm 4]”',
+      '“[Từ khóa tìm kiếm 5]”'
+    ];
+    const B2_OPERATORS = [
+      { label: '[Mục đích truy vấn 1]', q: 'site:example.edu.vn "[từ khóa chính]" AND "[từ khóa phụ]"' },
+      { label: '[Mục đích truy vấn 2]', q: '"[cụm từ chính xác]" OR "[từ đồng nghĩa]" filetype:pdf' }
+    ];
+    const B2_SOURCES = [
+      { id: 1, title: '[Tên tài liệu học thuật #1]', year: '[Năm]', type: 'Bài báo khoa học', author: '[Tên tác giả]', pub: '[Tên tạp chí / số]', method: '[Phương pháp & giá trị sử dụng...]', update: '[Mới / Khá mới / Cũ]', score: 10, url: '#', harvard: '[Tác giả (Năm) Tên bài báo, Tên tạp chí.]' },
+      { id: 2, title: '[Tên sách chuyên khảo #2]', year: '[Năm]', type: 'Sách nghiên cứu', author: '[Tên chủ biên]', pub: '[Nhà xuất bản]', method: '[Giá trị nền tảng cho đề tài...]', update: '[Đánh giá cập nhật]', score: 8, url: '#', harvard: '[Chủ biên (Năm) Tên sách. Nơi XB: NXB.]' },
+      { id: 3, title: '[Tên nguồn chính thống #3]', year: '[Năm]', type: 'Nguồn thông tin chính thống', author: '[Cơ quan ban hành]', pub: '[Cổng thông tin]', method: '[Số liệu / văn bản chính thức...]', update: '[Đánh giá cập nhật]', score: 8, url: '#', harvard: '[Cơ quan (Năm) Tên bài viết, ngày tháng.]' }
+    ];
+
+    /* =====================================================================
+       SAMPLE DATA — BÀI 3 (3 tác vụ × 3 cấp độ prompt)
+       ===================================================================== */
+    const B3_TASKS = [0, 1, 2].map(idx => ({
+      intro: `[Mô tả ngắn tác vụ ${idx + 1} bạn thử nghiệm trên AI.]`,
+      levels: [
+        { cls: 'lvl-basic', badge: 'Cấp độ 1 • Cơ bản', tags: [['Ngắn gọn', 'warn']], prompt: `[Dán Prompt cơ bản của tác vụ ${idx + 1}...]`, note: '[Nhận xét kết quả AI trả về ở mức cơ bản...]', imgLabel: `Ảnh Tác vụ ${idx + 1} - Cơ bản` },
+        { cls: 'lvl-improved', badge: 'Cấp độ 2 • Cải tiến', tags: [['Có bối cảnh', 'ok']], prompt: `[Dán Prompt cải tiến của tác vụ ${idx + 1}...]`, note: '[Nhận xét cải thiện so với mức cơ bản...]', imgLabel: `Ảnh Tác vụ ${idx + 1} - Cải tiến` },
+        { cls: 'lvl-advanced', badge: 'Cấp độ 3 • Nâng cao', tags: [['Role Prompting', 'ok'], ['Few-shot', 'ok']], prompt: `[Dán Prompt nâng cao của tác vụ ${idx + 1}...]`, note: '[Nhận xét kết quả và điểm cần kiểm chứng...]', imgLabel: `Ảnh Tác vụ ${idx + 1} - Nâng cao` }
+      ]
+    }));
+
+    /* =====================================================================
+       SAMPLE DATA — BÀI 4 (4 công cụ, Kanban, 4+ dòng log mẫu)
+       ===================================================================== */
+    const B4_ECO = {
+      tool1: { title: '📋 [Công cụ 1] — Quản lý tiến độ ([điểm]/10)', desc: '[Mô tả cách nhóm bạn dùng công cụ quản lý công việc...]', limit: 'Hạn chế: [Điền hạn chế gặp phải...]' },
+      tool2: { title: '📝 [Công cụ 2] — Soạn thảo cộng tác ([điểm]/10)', desc: '[Mô tả cách cả nhóm viết chung và góp ý...]', limit: 'Hạn chế: [Điền hạn chế gặp phải...]' },
+      tool3: { title: '☁️ [Công cụ 3] — Lưu trữ tài nguyên ([điểm]/10)', desc: '[Mô tả cấu trúc thư mục và phân quyền...]', limit: 'Hạn chế: [Điền hạn chế gặp phải...]' },
+      tool4: { title: '💬 [Công cụ 4] — Giao tiếp nhanh ([điểm]/10)', desc: '[Mô tả cách trao đổi và nhắc lịch...]', limit: 'Hạn chế: [Điền hạn chế gặp phải...]' }
+    };
+    const B4_TASKS = [
+      { id: 'TASK-01', col: 'done', title: '[Nhiệm vụ đã xong]', desc: '[Mô tả công việc và tiêu chí nghiệm thu...]', prog: 100, labels: ['nd'] },
+      { id: 'TASK-02', col: 'doing', title: '[Nhiệm vụ đang làm]', desc: '[Mô tả công việc đang thực hiện...]', prog: 60, labels: ['nd', 'qt'] },
+      { id: 'TASK-03', col: 'todo', title: '[Nhiệm vụ cần làm]', desc: '[Mô tả đầu việc tiếp theo...]', prog: 0, labels: ['qt'] },
+      { id: 'TASK-04', col: 'plan', title: '[Nhiệm vụ kế hoạch]', desc: '[Mô tả hạng mục dự kiến...]', prog: 0, labels: [] }
+    ];
+    const B4_LOGS = [
+      ['01', 'Kênh chat', '[Mô tả lượt trao đổi / khởi động dự án...]'],
+      ['02', 'Soạn thảo', '[Mô tả lượt góp ý / chỉnh sửa tài liệu chung...]'],
+      ['03', 'Lưu trữ', '[Mô tả lượt chia sẻ / phân quyền thư mục...]'],
+      ['04', 'Kênh chat', '[Mô tả lượt nhắc tiến độ hoặc hỗ trợ thành viên...]']
+    ];
+
+    /* =====================================================================
+       SAMPLE DATA — BÀI 5 (3 trụ cột, 3 giai đoạn AI, 4 hotspot)
+       ===================================================================== */
+    const B5_TRIAD = [
+      { title: '[Trụ cột 1] — [Tiêu đề ngắn]', body: '[Giải thích ngắn gọn nội dung trụ cột thứ nhất...]' },
+      { title: '[Trụ cột 2] — [Tiêu đề ngắn]', body: '[Giải thích ngắn gọn nội dung trụ cột thứ hai...]' },
+      { title: '[Trụ cột 3] — [Tiêu đề ngắn]', body: '[Giải thích ngắn gọn nội dung trụ cột thứ ba...]' }
+    ];
+    const B5_STAGES = {
+      s1: `<h3 class="display-title" style="font-size:1.22rem;margin-bottom:10px;">Giai đoạn 1: [Công cụ tạo nội dung văn bản]</h3><div class="soft-note"><div class="prompt-box" style="margin-bottom:10px;">[Dán prompt tạo nội dung của bạn...]</div><p style="font-size:0.88rem;color:var(--text-muted);"><strong>Tự biên tập của mình:</strong> [Ghi rõ những gì bạn kiểm chứng và sửa lại...]</p></div><div class="grid-2" style="margin-top:14px;">${phCard('Ảnh Giai đoạn 1 - A', 'Chú thích ảnh quá trình')} ${phCard('Ảnh Giai đoạn 1 - B', 'Chú thích ảnh kết quả')}</div>`,
+      s2: `<h3 class="display-title" style="font-size:1.22rem;margin-bottom:10px;">Giai đoạn 2: [Công cụ tạo hình minh họa]</h3><div class="soft-note"><div class="prompt-box" style="margin-bottom:10px;">[Dán prompt tạo hình minh họa...]</div><p style="font-size:0.88rem;color:var(--text-muted);"><strong>Lỗi phát hiện &amp; chỉnh tay:</strong> [Ghi cách bạn hậu kỳ hoặc chỉnh sửa...]</p></div><div class="grid-2" style="margin-top:14px;">${phCard('Ảnh Giai đoạn 2 - A', 'Chú thích ảnh minh họa 1')} ${phCard('Ảnh Giai đoạn 2 - B', 'Chú thích ảnh minh họa 2')}</div>`,
+      s3: `<h3 class="display-title" style="font-size:1.22rem;margin-bottom:10px;">Giai đoạn 3: [Công cụ dàn trang &amp; hoàn thiện]</h3><div class="soft-note"><p style="font-size:0.9rem;color:var(--text-muted);">[Mô tả quá trình chọn lưới, bảng màu, font chữ, khoảng trắng và ghép các thành phần...]</p></div><div style="margin-top:14px;">${phCard('Ảnh Giai đoạn 3', 'Chú thích giao diện dàn trang')}</div>`
+    };
+    const B5_HOTSPOTS = [
+      { title: 'Phân khu 01 — [Tên khu vực 1]', body: '[Giải thích nội dung ở vị trí số 1 trên sản phẩm hoàn thiện...]' },
+      { title: 'Phân khu 02 — [Tên khu vực 2]', body: '[Giải thích nội dung ở vị trí số 2 trên sản phẩm hoàn thiện...]' },
+      { title: 'Phân khu 03 — [Tên khu vực 3]', body: '[Giải thích nội dung ở vị trí số 3 trên sản phẩm hoàn thiện...]' },
+      { title: 'Phân khu 04 — [Tên khu vực 4]', body: '[Giải thích nội dung ở vị trí số 4 trên sản phẩm hoàn thiện...]' }
+    ];
+
+    /* =====================================================================
+       SAMPLE DATA — BÀI 6 (3 prompt phản biện & 6 mục tự kiểm)
+       ===================================================================== */
+    const B6_PROMPTS = [
+      { title: 'Prompt 1 — [Xác định câu hỏi & từ khóa]', prompt: '“[Dán Prompt 1 của bạn...]”', out: '[Tóm tắt đầu ra AI & cách bạn đánh giá...]' },
+      { title: 'Prompt 2 — [Tổng hợp có giới hạn nguồn]', prompt: '“[Dán Prompt 2 của bạn...]”', out: '[Tóm tắt đầu ra AI & giới hạn bằng chứng...]' },
+      { title: 'Prompt 3 — [Phản biện nhận định & đề cương]', prompt: '“[Dán Prompt 3 của bạn...]”', out: '[Tóm tắt kết quả phản biện & đề cương bạn chọn...]' }
+    ];
+    const B6_CHECKS = [
+      '[Tiêu chí tự kiểm 1 — ví dụ: đã tự xác định câu hỏi nghiên cứu]',
+      '[Tiêu chí tự kiểm 2 — ví dụ: không khái quát hóa thiếu căn cứ]',
+      '[Tiêu chí tự kiểm 3 — ví dụ: đã đọc lại nguồn gốc trước khi kết luận]',
+      '[Tiêu chí tự kiểm 4 — ví dụ: trích dẫn nguồn và khai báo AI minh bạch]',
+      '[Tiêu chí tự kiểm 5 — ví dụ: bảo vệ dữ liệu riêng tư]',
+      '[Tiêu chí tự kiểm 6 — ví dụ: tự viết phần kết luận của riêng mình]'
+    ];
+
+    /* =====================================================================
+       HELPERS: TOAST, SPARKLE BURST, COPY
+       ===================================================================== */
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function burstStars(x, y, count = 7) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const icons = ['✦', '★', '✧', '♡', '•'];
+      const colors = ['#5DA4E8', '#F6DC74', '#23579C', '#D8B792', '#8BC4F5'];
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement('span');
+        s.className = 'burst-star';
+        s.textContent = icons[i % icons.length];
+        s.style.left = x + 'px';
+        s.style.top = y + 'px';
+        s.style.color = colors[i % colors.length];
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 36 + Math.random() * 44;
+        s.style.setProperty('--tx', Math.cos(ang) * dist + 'px');
+        s.style.setProperty('--ty', Math.sin(ang) * dist + 'px');
+        s.style.setProperty('--rot', (Math.random() * 180 - 90) + 'deg');
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+      }
+    }
+
+    async function copyText(str, label = 'Đã sao chép!') {
+      try { await navigator.clipboard.writeText(str); showToast(label); }
+      catch {
+        const ta = document.createElement('textarea');
+        ta.value = str; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove(); showToast(label);
+      }
+    }
+
+    /* Replace unconfigured Drive iframes with a clean pastel guide card */
+    function isPlaceholderDrive(url) {
+      return !url || url.includes('DRIVE_FILE_ID_');
+    }
+    function mountDrivePlaceholder(container, url) {
+      const match = (url || '').match(/DRIVE_FILE_ID_[A-Z0-9_]+/);
+      const token = match ? match[0] : 'DRIVE_FILE_ID_BAI_X';
+      container.innerHTML = `
+        <div class="drive-placeholder">
+          <div style="font-size:2.4rem;">📄</div>
+          <strong style="font-family:var(--font-display);font-size:1.08rem;">Chưa gắn tệp Google Drive</strong>
+          <p style="font-size:0.86rem;color:var(--text-muted);max-width:460px;">
+            Mở file <code>index.html</code>, tìm <code>${token}</code> và thay bằng File ID công khai trên Google Drive của bạn để hiển thị trình chiếu PDF/DOCX ngay tại đây.
+          </p>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       MULTI-PAGE TAB ROUTER
+       ===================================================================== */
+    const PAGES = ['trang-chu', 'gioi-thieu', 'du-an', 'bai-1', 'bai-2', 'bai-3', 'bai-4', 'bai-5', 'bai-6', 'tong-ket'];
+    const navLinksEl = document.getElementById('navLinks');
+    const mobileToggle = document.getElementById('mobileToggle');
+    const projectsWrap = document.getElementById('projectsMenuWrap');
+    const projectsNavBtn = document.getElementById('projectsNavBtn');
+
+    function observeReveals(container) {
+      const els = container.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in-view');
+            en.target.querySelectorAll('.bar-fill[data-width]').forEach(bar => {
+              bar.style.width = bar.dataset.width + '%';
+            });
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px -5px 0px' });
+      els.forEach(el => {
+        el.classList.remove('in-view');
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.05) {
+          el.classList.add('in-view');
+          el.querySelectorAll('.bar-fill[data-width]').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+          });
+        } else {
+          io.observe(el);
+        }
+      });
+    }
+
+    function activateTab(id, pushHash = true) {
+      if (!PAGES.includes(id)) id = 'trang-chu';
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('is-active'));
+      const target = document.getElementById('page-' + id);
+      if (!target) return;
+      target.classList.add('is-active');
+
+      target.querySelectorAll('iframe.lazy-drive').forEach(frame => {
+        if (!frame.dataset.loaded) {
+          if (isPlaceholderDrive(frame.dataset.src)) {
+            mountDrivePlaceholder(frame.parentElement, frame.dataset.src);
+          } else {
+            frame.src = frame.dataset.src;
+            frame.dataset.loaded = '1';
+          }
+        }
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('is-active'));
+      document.querySelectorAll('.sub-link').forEach(b => b.classList.remove('is-active'));
+      if (id.startsWith('bai-')) {
+        projectsNavBtn.classList.add('is-active');
+        const sub = document.querySelector(`.sub-link[data-nav="${id}"]`);
+        if (sub) sub.classList.add('is-active');
+      } else {
+        const top = document.querySelector(`.nav-btn[data-nav="${id}"]`);
+        if (top) top.classList.add('is-active');
+      }
+
+      navLinksEl.classList.remove('open');
+      projectsWrap.classList.remove('open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+
+      if (pushHash && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      observeReveals(target);
+      updateScrollUI();
+    }
+
+    document.addEventListener('click', (e) => {
+      const navTrigger = e.target.closest('[data-nav]');
+      if (navTrigger) {
+        e.preventDefault();
+        const targetId = navTrigger.dataset.nav;
+        if (window.innerWidth <= 760 && navTrigger === projectsNavBtn && !projectsWrap.classList.contains('open')) {
+          projectsWrap.classList.add('open');
+          return;
+        }
+        const rect = navTrigger.getBoundingClientRect();
+        burstStars(rect.left + rect.width / 2, rect.top + rect.height / 2, 6);
+        activateTab(targetId);
+        return;
+      }
+
+      const dvToggle = e.target.closest('[data-drive-toggle]');
+      if (dvToggle) {
+        const wrap = document.getElementById(dvToggle.dataset.driveToggle);
+        if (wrap) {
+          if (wrap.classList.contains('is-collapsed')) wrap.classList.remove('is-collapsed');
+          else if (!wrap.classList.contains('is-tall')) wrap.classList.add('is-tall');
+          else { wrap.classList.remove('is-tall'); wrap.classList.add('is-collapsed'); }
+        }
+        return;
+      }
+
+      const dvExp = e.target.closest('[data-drive-expand]');
+      if (dvExp) {
+        const url = dvExp.dataset.driveExpand;
+        document.getElementById('driveModalTitle').textContent = dvExp.dataset.driveLabel || 'Báo cáo gốc';
+        document.getElementById('driveModalOpen').href = url.replace('/preview', '/view');
+        const body = document.getElementById('driveModalBody');
+        if (isPlaceholderDrive(url)) {
+          mountDrivePlaceholder(body, url);
+        } else {
+          body.innerHTML = `<iframe id="driveModalIframe" src="${url}" title="Xem toàn màn hình báo cáo Google Drive" style="flex:1;border:0;width:100%;"></iframe>`;
+        }
+        document.getElementById('driveModal').classList.add('open');
+        return;
+      }
+
+      const fig = e.target.closest('[data-lightbox]');
+      if (fig) {
+        openLightbox(fig.dataset.lightbox, fig.dataset.cap || '');
+        return;
+      }
+
+      const acc = e.target.closest('.accordion-btn');
+      if (acc) acc.parentElement.classList.toggle('open');
+
+      const c = e.target.closest('[data-copy]');
+      if (c) copyText(c.dataset.copy, 'Đã chép vào bộ nhớ tạm!');
+    });
+
+    mobileToggle.addEventListener('click', () => {
+      const open = navLinksEl.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    window.addEventListener('hashchange', () => {
+      activateTab(location.hash.replace('#', '') || 'trang-chu', false);
+    });
+
+    /* Drive Modal & Lightbox */
+    const driveModal = document.getElementById('driveModal');
+    document.getElementById('driveModalClose').addEventListener('click', () => {
+      driveModal.classList.remove('open');
+      document.getElementById('driveModalBody').innerHTML = '<iframe id="driveModalIframe" src="about:blank" title="Xem toàn màn hình báo cáo Google Drive" style="flex:1;border:0;width:100%;"></iframe>';
+    });
+    driveModal.addEventListener('click', (e) => {
+      if (e.target === driveModal) document.getElementById('driveModalClose').click();
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    let lbList = [], lbIdx = 0;
+    function openLightbox(src, cap) {
+      const active = document.querySelector('.tab-page.is-active');
+      lbList = active ? Array.from(active.querySelectorAll('[data-lightbox]')).map(el => ({ src: el.dataset.lightbox, cap: el.dataset.cap || '' })) : [];
+      lbIdx = Math.max(0, lbList.findIndex(x => x.src === src));
+      if (!lbList.length) lbList = [{ src, cap }];
+      lbImg.src = src; lbCap.textContent = cap; lb.classList.add('open');
+    }
+    function stepLightbox(dir) {
+      if (!lbList.length) return;
+      lbIdx = (lbIdx + dir + lbList.length) % lbList.length;
+      lbImg.src = lbList[lbIdx].src; lbCap.textContent = lbList[lbIdx].cap;
+    }
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+    document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
+    document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') lb.classList.remove('open');
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    /* Scroll UI & Parallax */
+    const progressRibbon = document.getElementById('progressRibbon');
+    const backTop = document.getElementById('backTop');
+    function updateScrollUI() {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressRibbon.style.width = Math.min(100, (window.scrollY / max) * 100) + '%';
+      backTop.classList.toggle('show', window.scrollY > 360);
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const heroParallax = document.getElementById('heroParallax');
+    if (heroParallax && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.addEventListener('mousemove', (e) => {
+        if (!document.getElementById('page-gioi-thieu').classList.contains('is-active')) return;
+        const dx = (e.clientX / window.innerWidth - 0.5) * 12;
+        const dy = (e.clientY / window.innerHeight - 0.5) * 10;
+        heroParallax.querySelectorAll('[data-tilt]').forEach(el => {
+          const mul = parseFloat(el.dataset.tilt);
+          el.style.marginLeft = (dx * mul * 0.45) + 'px';
+          el.style.marginTop = (dy * mul * 0.45) + 'px';
+        });
+      }, { passive: true });
+    }
+
+    /* Init Bài 1 */
+    let b1Cur = 0;
+    const b1Visited = new Set([0]);
+    const b1Pills = document.getElementById('b1StepPills');
+    B1_STEPS.forEach((st, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'b1-step-btn' + (i === 0 ? ' is-active is-done' : '');
+      btn.textContent = 'B' + st.n;
+      btn.addEventListener('click', () => renderB1(i));
+      b1Pills.appendChild(btn);
+    });
+    function renderB1(idx) {
+      b1Cur = Math.max(0, Math.min(B1_STEPS.length - 1, idx));
+      b1Visited.add(b1Cur);
+      const st = B1_STEPS[b1Cur];
+      document.getElementById('b1StepCounter').textContent = `Bước ${st.n}/12`;
+      document.getElementById('b1ProgressNote').textContent = `Đã xem: ${b1Visited.size} / 12 bước`;
+      Array.from(b1Pills.children).forEach((b, i) => {
+        b.classList.toggle('is-active', i === b1Cur);
+        b.classList.toggle('is-done', b1Visited.has(i));
+      });
+      document.getElementById('b1TreeView').innerHTML = st.tree.map(row =>
+        `<div class="tree-line ${row.i ? 'indent-' + row.i : ''} ${row.s ? 'state-' + row.s : ''}"><span>${row.t}</span>${row.b ? `<span class="tree-badge">${row.b}</span>` : ''}</div>`
+      ).join('');
+      document.getElementById('b1DetailCard').innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="chip blue-solid">Bước ${st.n} / 12</span>
+          <span class="chip cream">Phím / thao tác: ${st.shortcut}</span>
+        </div>
+        <h3 class="display-title" style="font-size:1.3rem;margin-bottom:8px;">${st.title}</h3>
+        <p style="font-size:0.94rem;color:var(--text-muted);">${st.desc}</p>
+        <div class="b1-img-grid">${st.imgs.map(im => phCard(im.label, im.cap)).join('')}</div>
+      `;
+    }
+    document.getElementById('b1PrevStep').addEventListener('click', () => renderB1(b1Cur - 1));
+    document.getElementById('b1NextStep').addEventListener('click', () => renderB1(b1Cur + 1));
+    renderB1(0);
+
+    const b1Gallery = document.getElementById('b1AllGallery');
+    b1Gallery.innerHTML = B1_STEPS.map(st => phCard(`Hình ${st.n}`, `<strong>Bước ${st.n}:</strong> Chú thích ảnh`)).join('');
+    document.getElementById('b1ToggleGallery').addEventListener('click', () => {
+      b1Gallery.style.display = b1Gallery.style.display === 'none' ? 'grid' : 'none';
+    });
+
+    /* Init Bài 2 */
+    document.getElementById('b2Keywords').innerHTML = B2_KEYWORDS.map(k =>
+      `<button class="kw-pill" data-copy="${k.replace(/"/g,'&quot;')}">${k}</button>`
+    ).join('');
+    document.getElementById('b2Operators').innerHTML = B2_OPERATORS.map(op => `
+      <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div><strong style="color:var(--cream-200);font-size:0.82rem;display:block;">${op.label}</strong><code style="font-size:0.78rem;color:#F0F6FF;word-break:break-word;">${op.q}</code></div>
+        <button class="btn btn-cream btn-sm" data-copy="${op.q.replace(/"/g,'&quot;')}">Chép</button>
+      </div>
+    `).join('');
+
+    let b2Type = 'all';
+    const b2Search = document.getElementById('b2Search');
+    const b2Sort = document.getElementById('b2Sort');
+    function renderB2() {
+      const q = b2Search.value.trim().toLowerCase();
+      let list = B2_SOURCES.filter(s => {
+        const matchType = b2Type === 'all' || s.type.includes(b2Type);
+        const hay = `${s.title} ${s.author} ${s.pub} ${s.year} ${s.method}`.toLowerCase();
+        return matchType && (!q || hay.includes(q));
+      });
+      if (b2Sort.value === 'scoreDesc') list.sort((a,b) => b.score - a.score || a.id - b.id);
+      else if (b2Sort.value === 'scoreAsc') list.sort((a,b) => a.score - b.score || a.id - b.id);
+      else list.sort((a,b) => a.id - b.id);
+      document.getElementById('b2CountBadge').textContent = `Hiển thị ${list.length} / ${B2_SOURCES.length} nguồn`;
+      document.getElementById('b2SourceList').innerHTML = list.map(s => {
+        const color = s.score >= 10 ? '#2E8A56' : s.score >= 8 ? '#2E6CB8' : '#C97A18';
+        const tagCls = s.type.includes('Bài báo') ? '' : s.type.includes('Sách') ? 'kraft' : 'green';
+        return `
+          <div class="source-card" data-source="${s.id}">
+            <div class="source-head">
+              <div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                  <span class="chip ${tagCls}">#${s.id} • ${s.type}</span>
+                  <span class="chip cream">${s.year}</span>
+                </div>
+                <h4 style="font-family:var(--font-display);font-size:1.05rem;color:var(--cobalt-700);line-height:1.3;">${s.title}</h4>
+                <div style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;"><strong>${s.author}</strong> — ${s.pub}</div>
+              </div>
+              <div class="score-ring" style="--ring-color:${color};--pct:${s.score*10};" data-score="${s.score}/10"></div>
+            </div>
+            <div class="source-extra">
+              <p><strong>Phương pháp / giá trị sử dụng:</strong> ${s.method}</p>
+              <p style="margin-top:6px;"><strong>Mức độ cập nhật:</strong> ${s.update}</p>
+              <p style="margin-top:6px;"><strong>Trích dẫn tham khảo:</strong> <em>${s.harvard}</em></p>
+              <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="${s.url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">Mở nguồn gốc ↗</a>
+                <button class="btn btn-ghost btn-sm" data-copy="${s.harvard.replace(/"/g,'&quot;')}" onclick="event.stopPropagation()">Chép trích dẫn</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('') || '<p style="text-align:center;color:var(--text-muted);padding:20px;">Không tìm thấy tài liệu khớp từ khóa.</p>';
+    }
+    document.getElementById('b2SourceList').addEventListener('click', (e) => {
+      const card = e.target.closest('.source-card');
+      if (card) card.classList.toggle('open');
+    });
+    document.getElementById('b2TypeFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-tab');
+      if (!btn) return;
+      document.querySelectorAll('#b2TypeFilters .pill-tab').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      b2Type = btn.dataset.type; renderB2();
+    });
+    b2Search.addEventListener('input', renderB2);
+    b2Sort.addEventListener('change', renderB2);
+    renderB2();
+
+    /* Init Bài 3 */
+    function renderB3(taskIdx) {
+      const t = B3_TASKS[taskIdx];
+      document.getElementById('b3TaskIntro').textContent = t.intro;
+      document.getElementById('b3CompareGrid').innerHTML = t.levels.map(lv => `
+        <div class="prompt-col ${lv.cls}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-family:var(--font-display);font-size:0.98rem;color:var(--cobalt-700);">${lv.badge}</strong>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 10px;font-size:0.75rem;" data-copy="${lv.prompt.replace(/"/g,'&quot;')}">Chép</button>
+          </div>
+          <div class="prompt-tags">${lv.tags.map(([txt,cls]) => `<span class="ptag ${cls}">${txt}</span>`).join('')}</div>
+          <div class="prompt-box">${lv.prompt.replace(/</g,'&lt;')}</div>
+          <p style="font-size:0.84rem;color:var(--text-muted);">${lv.note}</p>
+          ${phCard(lv.imgLabel, 'Ảnh chụp phản hồi AI')}
+        </div>
+      `).join('');
+    }
+    document.getElementById('b3TaskTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-tab');
+      if (!btn) return;
+      document.querySelectorAll('#b3TaskTabs .pill-tab').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active'); renderB3(Number(btn.dataset.task));
+    });
+    renderB3(0);
+
+    /* Init Bài 4 */
+    function renderEco(key) {
+      const d = B4_ECO[key];
+      document.getElementById('b4EcoDetail').innerHTML = `<strong style="color:var(--cobalt-700);font-size:1.05rem;">${d.title}</strong><p style="margin-top:6px;font-size:0.92rem;">${d.desc}</p><p style="margin-top:6px;font-size:0.85rem;color:var(--kraft-500);"><em>${d.limit}</em></p>`;
+    }
+    document.getElementById('b4EcoGrid').addEventListener('click', (e) => {
+      const node = e.target.closest('.eco-node');
+      if (!node) return;
+      document.querySelectorAll('#b4EcoGrid .eco-node').forEach(n => n.classList.remove('is-active'));
+      node.classList.add('is-active'); renderEco(node.dataset.eco);
+    });
+    renderEco('tool1');
+
+    const colDefs = [['plan', 'Kế hoạch dự án'], ['todo', 'Cần thực hiện'], ['doing', 'Đang làm'], ['done', 'Đã hoàn thành']];
+    document.getElementById('b4Kanban').innerHTML = colDefs.map(([key, label]) => {
+      const cards = B4_TASKS.filter(t => t.col === key);
+      return `<div class="kanban-col"><h4><span>${label}</span><span class="chip" style="padding:1px 8px;font-size:0.74rem;">${cards.length}</span></h4>${cards.map(t => `
+        <div class="k-card ${t.col}" data-task-id="${t.id}">
+          <div class="k-labels">${t.labels.includes('nd') ? '<span class="k-label nd">Nội dung</span>' : ''}${t.labels.includes('qt') ? '<span class="k-label qt">Quan trọng</span>' : ''}</div>
+          <strong>${t.id}: ${t.title}</strong>
+          <div class="k-prog"><span style="width:${t.prog}%"></span></div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">Tiến độ: ${t.prog}%</div>
+        </div>`).join('')}</div>`;
+    }).join('');
+    document.getElementById('b4Kanban').addEventListener('click', (e) => {
+      const c = e.target.closest('.k-card');
+      if (!c) return;
+      const t = B4_TASKS.find(x => x.id === c.dataset.taskId);
+      const box = document.getElementById('b4TaskPopup');
+      box.style.display = 'block';
+      box.innerHTML = `<strong style="color:var(--cobalt-700);">${t.id} — ${t.title} (${t.prog}%)</strong><p style="margin-top:4px;">${t.desc}</p>`;
+    });
+
+    document.getElementById('b4TrelloGallery').innerHTML = [1, 2, 3, 4].map(n => phCard(`Ảnh bảng công việc #${n}`, `Minh chứng Kanban #${n}`)).join('');
+    document.getElementById('b4CollabGallery').innerHTML = phCard('Ảnh soạn thảo chung', 'Chú thích không gian đồng tác giả') + phCard('Ảnh giao tiếp nhóm', 'Chú thích kênh trao đổi nhóm');
+
+    function renderB4Logs(plat) {
+      const rows = B4_LOGS.filter(r => plat === 'all' || r[1] === plat);
+      document.getElementById('b4LogBody').innerHTML = rows.map(([n, p, txt]) => {
+        const cls = p === 'Kênh chat' ? '' : p === 'Soạn thảo' ? 'green' : 'cream';
+        return `<tr><td><strong>${n}</strong></td><td><span class="chip ${cls}">${p}</span></td><td>${txt}</td></tr>`;
+      }).join('');
+    }
+    document.getElementById('b4LogFilters').addEventListener('click', (e) => {
+      const b = e.target.closest('.pill-tab');
+      if (!b) return;
+      document.querySelectorAll('#b4LogFilters .pill-tab').forEach(x => x.classList.remove('is-active'));
+      b.classList.add('is-active'); renderB4Logs(b.dataset.plat);
+    });
+    renderB4Logs('all');
+
+    function updateFormula() {
+      const clean = v => v.trim().replace(/\s+/g, '') || 'Ten';
+      document.getElementById('fnResult').textContent = `${clean(document.getElementById('fnGroup').value)}_${clean(document.getElementById('fnProj').value)}_${clean(document.getElementById('fnPart').value)}_${clean(document.getElementById('fnVer').value)}_YYYYMMDD.${document.getElementById('fnExt').value}`;
+    }
+    ['fnGroup', 'fnProj', 'fnPart', 'fnVer', 'fnExt'].forEach(id => document.getElementById(id).addEventListener('input', updateFormula));
+    document.getElementById('fnCopyBtn').addEventListener('click', () => copyText(document.getElementById('fnResult').textContent, 'Đã chép tên tệp chuẩn hóa!'));
+
+    /* Init Bài 5 */
+    function renderTriad(i) {
+      const d = B5_TRIAD[i];
+      document.getElementById('b5TriadDetail').innerHTML = `<strong style="color:#20633F;font-size:1.02rem;">${d.title}</strong><p style="margin-top:6px;font-size:0.92rem;color:var(--text-main);">${d.body}</p>`;
+    }
+    document.getElementById('b5Triad').addEventListener('click', (e) => {
+      const card = e.target.closest('.triad-card');
+      if (!card) return;
+      document.querySelectorAll('#b5Triad .triad-card').forEach(c => c.classList.remove('is-active'));
+      card.classList.add('is-active'); renderTriad(Number(card.dataset.tri));
+    });
+    renderTriad(0);
+
+    function renderB5Stage(key) { document.getElementById('b5StagePanel').innerHTML = B5_STAGES[key]; }
+    document.getElementById('b5StageTabs').addEventListener('click', (e) => {
+      const b = e.target.closest('.pill-tab');
+      if (!b) return;
+      document.querySelectorAll('#b5StageTabs .pill-tab').forEach(x => x.classList.remove('is-active'));
+      b.classList.add('is-active'); renderB5Stage(b.dataset.stage);
+    });
+    renderB5Stage('s1');
+
+    function renderHotspot(i) {
+      const h = B5_HOTSPOTS[i];
+      document.getElementById('b5HotspotCard').innerHTML = `<span class="chip green" style="margin-bottom:8px;">Khu vực ${i+1} / 4</span><h4 class="display-title" style="font-size:1.18rem;color:#1E613D;margin-bottom:6px;">${h.title}</h4><p style="font-size:0.93rem;color:var(--text-main);">${h.body}</p>`;
+    }
+    document.querySelectorAll('.hotspot-pin').forEach(pin => {
+      pin.addEventListener('click', () => {
+        document.querySelectorAll('.hotspot-pin').forEach(p => p.classList.remove('is-active'));
+        pin.classList.add('is-active'); renderHotspot(Number(pin.dataset.pin));
+      });
+    });
+    renderHotspot(0);
+
+    /* Init Bài 6 */
+    function renderB6Prompt(i) {
+      const p = B6_PROMPTS[i];
+      document.getElementById('b6PromptPanel').innerHTML = `
+        <div class="soft-note" style="background:#F7FAFF;border-color:var(--sky-200);">
+          <strong style="color:var(--cobalt-700);font-size:1rem;display:block;margin-bottom:8px;">${p.title}</strong>
+          <div class="prompt-box" style="margin-bottom:10px;">${p.prompt}</div>
+          <p style="font-size:0.9rem;color:var(--text-main);"><strong>Kết quả đầu ra &amp; đánh giá:</strong> ${p.out}</p>
+        </div>`;
+    }
+    document.getElementById('b6PromptTabs').addEventListener('click', (e) => {
+      const b = e.target.closest('.pill-tab');
+      if (!b) return;
+      document.querySelectorAll('#b6PromptTabs .pill-tab').forEach(x => x.classList.remove('is-active'));
+      b.classList.add('is-active'); renderB6Prompt(Number(b.dataset.bp));
+    });
+    renderB6Prompt(0);
+
+    const b6Checks = document.getElementById('b6Checklist');
+    b6Checks.innerHTML = B6_CHECKS.map((txt, i) => `<div class="check-item" data-chk="${i}"><span class="check-box">✓</span><span style="font-size:0.89rem;">${txt}</span></div>`).join('');
+    b6Checks.addEventListener('click', (e) => {
+      const item = e.target.closest('.check-item');
+      if (!item) return;
+      item.classList.toggle('is-checked');
+      const done = b6Checks.querySelectorAll('.check-item.is-checked').length;
+      document.getElementById('b6CheckScore').textContent = `${done} / 6 đã tick`;
+      const msg = document.getElementById('b6CheckMsg');
+      if (done === 6) {
+        msg.style.display = 'block';
+        msg.textContent = '✨ Đã hoàn thành đủ 6 bước tự kiểm trước khi nộp bài!';
+        const r = item.getBoundingClientRect();
+        burstStars(r.left + r.width / 2, r.top, 10);
+      } else msg.style.display = 'none';
+    });
+
+    /* Cute interactive cat & star on Trang chủ */
+    const coverCat = document.getElementById('coverCat');
+    if (coverCat) coverCat.addEventListener('click', () => {
+      const r = coverCat.getBoundingClientRect();
+      burstStars(r.left + r.width / 2, r.top + r.height * 0.35, 10);
+      showToast('Meo meo~ Chào mừng bạn ghé Portfolio nhé! ♡');
+    });
+    const coverStarO = document.getElementById('coverStarO');
+    if (coverStarO) coverStarO.addEventListener('click', () => {
+      const r = coverStarO.getBoundingClientRect();
+      burstStars(r.left + r.width / 2, r.top + r.height / 2, 12);
+    });
+
+    const startHash = location.hash.replace('#', '');
+    activateTab(PAGES.includes(startHash) ? startHash : 'trang-chu', false);
+  })();
+  </script>
+</body>
+</html>
