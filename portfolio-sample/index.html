@@ -14,16 +14,16 @@
        ===================================================================== */
     :root {
       /* Primitive Palette */
-      --sky-50: #F0F8FF;
-      --sky-100: #DCEFFD;
-      --sky-200: #B9DFFA;
-      --sky-300: #8BC4F5;
-      --sky-400: #5DA4E8;
-      --cobalt-500: #2E6CB8;
-      --cobalt-600: #23579C;
-      --cobalt-700: #1B447D;
-      --navy-800: #1D314F;
-      --navy-900: #142238;
+      --sky-50: #FFF5F8;
+      --sky-100: #FFE4EE;
+      --sky-200: #FBC7DA;
+      --sky-300: #F497B8;
+      --sky-400: #E86E9A;
+      --cobalt-500: #D85886;
+      --cobalt-600: #BD3E6C;
+      --cobalt-700: #962A53;
+      --navy-800: #4A2435;
+      --navy-900: #311622;
 
       --cream-50: #FFFDF7;
       --cream-100: #FFF8DF;
@@ -42,7 +42,7 @@
       --rose-200: #F8C2D4;
       --rose-300: #F5A3BE;
       --rose-500: #D45873;
-      --periwinkle: #8FB4F5;
+      --periwinkle: #EE99B8;
       --amber-100: #FFF1D6;
       --amber-600: #B86E14;
 
@@ -51,9 +51,9 @@
       --bg-cobalt: var(--cobalt-600);
       --bg-kraft: var(--kraft-300);
       --text-main: var(--navy-800);
-      --text-muted: #4B5F7A;
+      --text-muted: #7C5466;
       --text-on-dark: #FFFDF7;
-      --border-soft: rgba(35, 87, 156, 0.16);
+      --border-soft: rgba(189, 62, 108, 0.16);
       --border-dashed: rgba(255, 253, 247, 0.55);
 
       /* Typography (Full Vietnamese Diacritics Support) */
@@ -63,9 +63,9 @@
       --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 
       /* Shadows & Radii */
-      --shadow-sticker: 0 8px 24px rgba(27, 68, 125, 0.14), 0 2px 6px rgba(27, 68, 125, 0.08);
-      --shadow-float: 0 18px 40px rgba(27, 68, 125, 0.18), 0 4px 10px rgba(27, 68, 125, 0.09);
-      --shadow-polaroid: 0 14px 28px rgba(27, 68, 125, 0.2), 0 3px 8px rgba(0, 0, 0, 0.08);
+      --shadow-sticker: 0 8px 24px rgba(150, 42, 83, 0.14), 0 2px 6px rgba(150, 42, 83, 0.08);
+      --shadow-float: 0 18px 40px rgba(150, 42, 83, 0.18), 0 4px 10px rgba(150, 42, 83, 0.09);
+      --shadow-polaroid: 0 14px 28px rgba(150, 42, 83, 0.2), 0 3px 8px rgba(0, 0, 0, 0.08);
       --radius-lg: 26px;
       --radius-md: 18px;
       --radius-sm: 12px;
@@ -91,10 +91,10 @@
       line-height: 1.72;
       min-height: 100dvh;
       overflow-x: hidden;
-      background-color: #C7E3FA;
+      background-color: #FADCE6;
       background-image:
         radial-gradient(circle at 12% 18%, rgba(255, 250, 214, 0.35), transparent 36%),
-        radial-gradient(circle at 88% 82%, rgba(139, 196, 245, 0.28), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(244, 151, 184, 0.28), transparent 40%),
         url('back.jpg');
       background-size: auto, auto, cover;
       background-position: center, center, center top;
@@ -218,7 +218,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 2.5px solid var(--sky-300);
-      box-shadow: 0 3px 10px rgba(35, 87, 156, 0.22);
+      box-shadow: 0 3px 10px rgba(189, 62, 108, 0.22);
       transition: transform 0.35s var(--ease-spring);
     }
     .brand-pill:hover .brand-avatar { transform: rotate(-8deg) scale(1.08); }
@@ -261,7 +261,7 @@
     .nav-btn.is-active {
       background: linear-gradient(135deg, var(--cobalt-500), var(--cobalt-700));
       color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(35, 87, 156, 0.32);
+      box-shadow: 0 6px 16px rgba(189, 62, 108, 0.32);
     }
     .nav-chevron {
       font-size: 0.72rem;
@@ -419,7 +419,7 @@
       padding: 46px 36px 50px;
       box-shadow:
         0 0 0 7px rgba(255, 253, 247, 0.92),
-        0 18px 42px rgba(27, 68, 125, 0.22);
+        0 18px 42px rgba(150, 42, 83, 0.22);
       border: 2.5px dashed rgba(255, 248, 223, 0.68);
       overflow: visible;
     }
@@ -433,7 +433,7 @@
         linear-gradient(135deg, #D8B591, #C59D72);
       background-size: 14px 14px, 100% 100%;
       padding: 42px 34px;
-      box-shadow: 0 18px 40px rgba(27, 68, 125, 0.2);
+      box-shadow: 0 18px 40px rgba(150, 42, 83, 0.2);
       border-radius: 20px;
     }
     .scallop-frame::before,
@@ -454,7 +454,7 @@
     }
 
     .cobalt-card {
-      background: linear-gradient(145deg, #2B6BB5 0%, #1F5192 100%);
+      background: linear-gradient(145deg, #DC5E8C 0%, #AE3662 100%);
       color: var(--text-on-dark);
       border-radius: var(--radius-lg);
       padding: 28px;
@@ -496,7 +496,7 @@
       position: absolute;
       pointer-events: none;
       user-select: none;
-      filter: drop-shadow(0 8px 14px rgba(27, 68, 125, 0.18));
+      filter: drop-shadow(0 8px 14px rgba(150, 42, 83, 0.18));
       z-index: 6;
     }
     .sticker.float-a { animation: gentleBobA 5.8s ease-in-out infinite; }
@@ -524,7 +524,7 @@
       object-fit: contain !important;
       z-index: 8;
       pointer-events: none;
-      filter: drop-shadow(0 3px 5px rgba(27, 68, 125, 0.18));
+      filter: drop-shadow(0 3px 5px rgba(150, 42, 83, 0.18));
       opacity: 0.94;
     }
 
@@ -540,7 +540,7 @@
     }
     .polaroid:hover {
       transform: rotate(0deg) scale(1.04) translateY(-6px);
-      box-shadow: 0 22px 42px rgba(27, 68, 125, 0.28);
+      box-shadow: 0 22px 42px rgba(150, 42, 83, 0.28);
       z-index: 12;
     }
     .polaroid > img:not(.washi-tape) {
@@ -563,7 +563,7 @@
     .script-hero {
       font-family: var(--font-script);
       font-size: clamp(3rem, 7.6vw, 5.6rem);
-      color: #6DB3F2;
+      color: #F18AB1;
       line-height: 1.22;
       text-shadow:
         -4px -4px 0 #FFFFFF,
@@ -574,7 +574,7 @@
          0px  4px 0 #FFFFFF,
         -4px  0px 0 #FFFFFF,
          4px  0px 0 #FFFFFF,
-         0px 10px 0 rgba(27, 68, 125, 0.26);
+         0px 10px 0 rgba(150, 42, 83, 0.26);
       letter-spacing: 0.01em;
       padding: 6px 0;
     }
@@ -588,11 +588,11 @@
          3px -3px 0 #FFFFFF,
         -3px  3px 0 #FFFFFF,
          3px  3px 0 #FFFFFF,
-         0px  5px 0 rgba(27, 68, 125, 0.16);
+         0px  5px 0 rgba(150, 42, 83, 0.16);
     }
     .script-title.on-dark {
       color: #FFFDF7;
-      text-shadow: 0 4px 12px rgba(10, 32, 66, 0.34);
+      text-shadow: 0 4px 12px rgba(74, 22, 42, 0.34);
     }
     .display-title {
       font-family: var(--font-display);
@@ -618,7 +618,7 @@
       font-weight: 700;
       background: var(--sky-100);
       color: var(--cobalt-700);
-      border: 1.5px solid rgba(35, 87, 156, 0.14);
+      border: 1.5px solid rgba(189, 62, 108, 0.14);
     }
     .chip.cream { background: var(--cream-200); color: #5C4308; border-color: #E8CA61; }
     .chip.kraft { background: #F5E8D9; color: #6E4A26; border-color: #D9B790; }
@@ -641,15 +641,15 @@
     }
     .btn:active { transform: scale(0.95) !important; }
     .btn-primary {
-      background: linear-gradient(135deg, #2F70BE, #1D4D8C);
+      background: linear-gradient(135deg, #DC5E8C, #A8335E);
       color: #FFFDF7;
-      box-shadow: 0 8px 20px rgba(27, 68, 125, 0.28);
+      box-shadow: 0 8px 20px rgba(150, 42, 83, 0.28);
       border: 2px solid #FFFFFF;
     }
     .btn-primary:hover {
       transform: translateY(-3px);
       color: #FFFFFF;
-      box-shadow: 0 12px 26px rgba(27, 68, 125, 0.36);
+      box-shadow: 0 12px 26px rgba(150, 42, 83, 0.36);
     }
     .btn-cream {
       background: var(--cream-200);
@@ -693,14 +693,14 @@
       min-height: clamp(460px, 68dvh, 590px);
       background-color: #FFFFFF;
       background-image:
-        linear-gradient(to right, rgba(139, 180, 232, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(139, 180, 232, 0.16) 1px, transparent 1px);
+        linear-gradient(to right, rgba(235, 134, 171, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(235, 134, 171, 0.16) 1px, transparent 1px);
       background-size: 32px 32px;
       border-radius: 34px;
-      border: 4px solid #8FB4F5;
+      border: 4px solid #F098B8;
       box-shadow:
-        0 0 0 7px #F7B8CC,
-        0 24px 52px rgba(27, 68, 125, 0.22);
+        0 0 0 7px #FCE6A0,
+        0 24px 52px rgba(150, 42, 83, 0.22);
       padding: 54px 32px 44px;
       display: flex;
       flex-direction: column;
@@ -726,12 +726,12 @@
       font-weight: 800;
       font-size: clamp(2.8rem, 8.6vw, 6.4rem);
       line-height: 1;
-      color: var(--lc, #5FA9F6);
-      -webkit-text-stroke: 4px #4B6FA8;
+      color: var(--lc, #EB6E9B);
+      -webkit-text-stroke: 4px #B6426C;
       paint-order: stroke fill;
       filter:
         drop-shadow(0 0 0 #FFFFFF)
-        drop-shadow(0 6px 0 rgba(75, 111, 168, 0.22));
+        drop-shadow(0 6px 0 rgba(176, 62, 104, 0.22));
       text-shadow:
         -4px -4px 0 #FFFFFF,
          4px -4px 0 #FFFFFF,
@@ -741,10 +741,10 @@
          0px  5px 0 #FFFFFF,
         -5px  0px 0 #FFFFFF,
          5px  0px 0 #FFFFFF,
-        -5px -5px 0 #4B6FA8,
-         5px -5px 0 #4B6FA8,
-        -5px  5px 0 #4B6FA8,
-         5px  5px 0 #4B6FA8;
+        -5px -5px 0 #B6426C,
+         5px -5px 0 #B6426C,
+        -5px  5px 0 #B6426C,
+         5px  5px 0 #B6426C;
       display: inline-block;
       animation: letterPop 3.6s ease-in-out infinite var(--ld, 0s);
       transition: transform 0.28s var(--ease-spring);
@@ -762,7 +762,7 @@
       display: inline-block;
       margin: 0 clamp(-2px, 0.2vw, 2px);
       transform: translateY(-4px) rotate(-6deg);
-      filter: drop-shadow(0 8px 14px rgba(75, 111, 168, 0.26));
+      filter: drop-shadow(0 8px 14px rgba(176, 62, 104, 0.26));
       animation: starWiggle 4.2s ease-in-out infinite;
       cursor: pointer;
       transition: transform 0.35s var(--ease-spring);
@@ -786,10 +786,10 @@
       font-weight: 800;
       font-size: clamp(0.96rem, 2.2vw, 1.38rem);
       letter-spacing: 0.01em;
-      border: 3.5px solid #6F91C9;
+      border: 3.5px solid #A8335E;
       box-shadow:
         inset 0 2px 0 rgba(255, 255, 255, 0.48),
-        0 8px 0 rgba(111, 145, 201, 0.28),
+        0 8px 0 rgba(196, 78, 120, 0.28),
         0 14px 26px rgba(212, 88, 115, 0.22);
       position: relative;
       z-index: 4;
@@ -799,11 +799,11 @@
       font-family: var(--font-hand);
       font-weight: 700;
       font-size: 0.98rem;
-      color: #4D6A9A;
-      background: rgba(240, 247, 255, 0.92);
+      color: #9E3B62;
+      background: rgba(255, 240, 246, 0.92);
       padding: 6px 18px;
       border-radius: var(--radius-pill);
-      border: 2px dashed #B9D4F5;
+      border: 2px dashed #F4B4CB;
       z-index: 4;
     }
     .cover-actions {
@@ -821,7 +821,7 @@
       right: clamp(8px, 3.5vw, 42px);
       z-index: 8;
       cursor: pointer;
-      filter: drop-shadow(0 12px 20px rgba(27, 68, 125, 0.2));
+      filter: drop-shadow(0 12px 20px rgba(150, 42, 83, 0.2));
       animation: catBob 4.6s ease-in-out infinite;
       transition: transform 0.3s var(--ease-spring);
     }
@@ -840,12 +840,12 @@
     @media (max-width: 760px) {
       .cover-card { padding: 44px 16px 156px; min-height: 460px; border-radius: 26px; }
       .cover-letter {
-        -webkit-text-stroke: 2.5px #4B6FA8;
+        -webkit-text-stroke: 2.5px #B6426C;
         text-shadow:
           -2.5px -2.5px 0 #FFFFFF, 2.5px -2.5px 0 #FFFFFF,
           -2.5px  2.5px 0 #FFFFFF, 2.5px  2.5px 0 #FFFFFF,
-          -3px -3px 0 #4B6FA8, 3px -3px 0 #4B6FA8,
-          -3px  3px 0 #4B6FA8, 3px  3px 0 #4B6FA8;
+          -3px -3px 0 #B6426C, 3px -3px 0 #B6426C,
+          -3px  3px 0 #B6426C, 3px  3px 0 #B6426C;
       }
       .cover-course-pill { padding: 11px 18px; font-size: 0.92rem; line-height: 1.35; display: block; text-align: center; }
       .cover-cat-sticker { width: 132px; right: 50%; transform: translateX(50%); bottom: 12px; animation: none; }
@@ -877,7 +877,7 @@
       font-family: var(--font-hand);
       font-weight: 700;
       font-size: 0.9rem;
-      box-shadow: 0 4px 12px rgba(27, 68, 125, 0.14);
+      box-shadow: 0 4px 12px rgba(150, 42, 83, 0.14);
       margin-bottom: 12px;
     }
     .hero-meta-strip {
@@ -1140,7 +1140,7 @@
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 0.84rem;
-      box-shadow: 0 4px 12px rgba(20, 34, 56, 0.25);
+      box-shadow: 0 4px 12px rgba(68, 28, 44, 0.25);
     }
     .project-body {
       padding: 20px 22px 22px;
@@ -1185,7 +1185,7 @@
        ===================================================================== */
     .ex-header {
       position: relative;
-      background: linear-gradient(135deg, #2B6CB6 0%, #1C4C8A 100%);
+      background: linear-gradient(135deg, #DC5E8C 0%, #A8335E 100%);
       color: #FFFDF7;
       border-radius: 28px;
       padding: 28px 30px;
@@ -1260,7 +1260,7 @@
       gap: 10px;
       padding: 12px 18px;
       background: linear-gradient(90deg, var(--sky-100), var(--cream-100));
-      border-bottom: 2px solid rgba(35, 87, 156, 0.1);
+      border-bottom: 2px solid rgba(189, 62, 108, 0.1);
     }
     .drive-title {
       display: flex;
@@ -1279,7 +1279,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #8BC4F5;
+      background: #F497B8;
     }
     .drive-dots span:nth-child(2) { background: #F6DC74; }
     .drive-dots span:nth-child(3) { background: #D8B792; }
@@ -1292,7 +1292,7 @@
     .drive-frame-wrap {
       position: relative;
       height: 440px;
-      background: #EEF4FB;
+      background: #FFF0F5;
       transition: height 0.35s var(--ease-smooth);
     }
     .drive-frame-wrap.is-collapsed { height: 0; }
@@ -1371,19 +1371,19 @@
       border: 2px solid var(--sky-100);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 6px 16px rgba(27, 68, 125, 0.09);
+      box-shadow: 0 6px 16px rgba(150, 42, 83, 0.09);
       cursor: zoom-in;
       transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
     }
     .fig-card:hover {
       transform: translateY(-4px) scale(1.01);
-      box-shadow: 0 14px 26px rgba(27, 68, 125, 0.16);
+      box-shadow: 0 14px 26px rgba(150, 42, 83, 0.16);
     }
     .fig-card img {
       width: 100%;
       height: auto;
       display: block;
-      background: #F4F8FC;
+      background: #FFF3F7;
     }
     .fig-cap {
       padding: 8px 12px;
@@ -1418,7 +1418,7 @@
       background: var(--cobalt-600);
       color: #FFFDF7;
       border-color: var(--cobalt-600);
-      box-shadow: 0 6px 14px rgba(35, 87, 156, 0.26);
+      box-shadow: 0 6px 14px rgba(189, 62, 108, 0.26);
     }
 
     /* =====================================================================
@@ -1431,8 +1431,8 @@
       align-items: start;
     }
     .b1-tree-panel {
-      background: #1B2C44;
-      color: #EAF3FF;
+      background: #442131;
+      color: #FFEAF2;
       border-radius: 22px;
       padding: 18px;
       border: 3px solid #FFFFFF;
@@ -1466,7 +1466,7 @@
     .tree-line.state-new { background: rgba(62, 142, 99, 0.28); color: #C2F5D4; }
     .tree-line.state-mod { background: rgba(246, 220, 116, 0.24); color: #FFF1A8; }
     .tree-line.state-del { background: rgba(212, 88, 115, 0.28); color: #FFD0DA; text-decoration: line-through; }
-    .tree-line.state-active { background: rgba(93, 164, 232, 0.28); border: 1px solid rgba(139, 196, 245, 0.55); }
+    .tree-line.state-active { background: rgba(232, 110, 154, 0.28); border: 1px solid rgba(244, 151, 184, 0.55); }
     .tree-badge {
       margin-left: auto;
       font-size: 0.68rem;
@@ -1555,7 +1555,7 @@
       transition: all 0.28s var(--ease-spring);
       cursor: pointer;
     }
-    .source-card:hover { border-color: var(--sky-400); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(27, 68, 125, 0.1); }
+    .source-card:hover { border-color: var(--sky-400); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(150, 42, 83, 0.1); }
     .source-head {
       display: flex;
       align-items: flex-start;
@@ -1572,7 +1572,7 @@
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 0.95rem;
-      background: conic-gradient(var(--ring-color, #2E6CB8) calc(var(--pct, 100) * 1%), #E7EFF8 0);
+      background: conic-gradient(var(--ring-color, #C84B79) calc(var(--pct, 100) * 1%), #F8DFE8 0);
       position: relative;
     }
     .score-ring::after {
@@ -1628,7 +1628,7 @@
     }
     .bar-track {
       height: 14px;
-      background: #E8F1FA;
+      background: #F9DFE8;
       border-radius: 99px;
       overflow: hidden;
     }
@@ -1658,14 +1658,14 @@
       gap: 12px;
       transition: all 0.28s var(--ease-spring);
     }
-    .prompt-col.lvl-basic { border-top: 6px solid #9CB4CC; }
-    .prompt-col.lvl-improved { border-top: 6px solid #4A92D8; }
-    .prompt-col.lvl-advanced { border-top: 6px solid #1E559B; background: linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 100%); }
+    .prompt-col.lvl-basic { border-top: 6px solid #D9AFC0; }
+    .prompt-col.lvl-improved { border-top: 6px solid #E678A1; }
+    .prompt-col.lvl-advanced { border-top: 6px solid #AD3662; background: linear-gradient(180deg, #FFF6FA 0%, #FFFFFF 100%); }
     .prompt-col:hover { transform: translateY(-4px); box-shadow: var(--shadow-sticker); }
 
     .prompt-box {
-      background: #F4F8FD;
-      border: 1.5px solid #DCE8F7;
+      background: #FFF3F7;
+      border: 1.5px solid #F6D2DF;
       border-radius: 14px;
       padding: 13px;
       font-size: 0.83rem;
@@ -1714,12 +1714,12 @@
     }
     table.styled-table td {
       padding: 12px 14px;
-      border-bottom: 1px solid #EAF1F8;
+      border-bottom: 1px solid #F7E1E9;
       vertical-align: top;
       color: var(--text-main);
     }
     table.styled-table tr:last-child td { border-bottom: none; }
-    table.styled-table tbody tr:hover { background: #F7FBFF; }
+    table.styled-table tbody tr:hover { background: #FFF5F9; }
 
     /* =====================================================================
        BÀI 4: ECOSYSTEM, KANBAN SIMULATOR, DRIVE TREE, LOG & CHALLENGES
@@ -1755,8 +1755,8 @@
       gap: 14px;
     }
     .kanban-col {
-      background: #F0F6FC;
-      border: 2px solid #D9E8F7;
+      background: #FFEBF2;
+      border: 2px solid #F5CEDC;
       border-radius: 18px;
       padding: 12px;
       min-height: 220px;
@@ -1770,14 +1770,14 @@
       align-items: center;
       margin-bottom: 10px;
       padding-bottom: 6px;
-      border-bottom: 2px solid #D9E8F7;
+      border-bottom: 2px solid #F5CEDC;
     }
     .k-card {
       background: #FFFFFF;
       border-radius: 13px;
       padding: 11px 12px;
       margin-bottom: 9px;
-      box-shadow: 0 3px 10px rgba(27, 68, 125, 0.08);
+      box-shadow: 0 3px 10px rgba(150, 42, 83, 0.08);
       border-left: 4px solid var(--cobalt-500);
       cursor: pointer;
       transition: transform 0.2s var(--ease-spring);
@@ -1792,7 +1792,7 @@
     .k-label.qt { background: #CE4B4B; }
     .k-prog {
       height: 6px;
-      background: #E8F0F8;
+      background: #F8DFE8;
       border-radius: 99px;
       overflow: hidden;
       margin-top: 7px;
@@ -1848,7 +1848,7 @@
       color: var(--navy-800);
     }
     .formula-preview {
-      background: #1B2C44;
+      background: #442131;
       color: #FCEBA2;
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 0.82rem;
@@ -1867,7 +1867,7 @@
        BÀI 5: CREATIVE AI SHOWCASE & PILLARS
        ===================================================================== */
     .subak-hero-banner {
-      background: linear-gradient(135deg, #275B4B 0%, #3E7B64 55%, #C97D45 100%);
+      background: linear-gradient(135deg, #B93E6D 0%, #DF749C 55%, #F2B284 100%);
       color: #FFFDF7;
       border-radius: 26px;
       padding: 28px;
@@ -1953,12 +1953,12 @@
       border-radius: 99px;
       overflow: hidden;
       border: 2px solid #FFFFFF;
-      box-shadow: 0 4px 12px rgba(27, 68, 125, 0.14);
+      box-shadow: 0 4px 12px rgba(150, 42, 83, 0.14);
       margin: 12px 0;
     }
     .split-human {
       width: 60%;
-      background: linear-gradient(90deg, #2E6CB8, #3E8E63);
+      background: linear-gradient(90deg, #C84B79, #3E8E63);
       color: #FFFFFF;
       display: flex;
       align-items: center;
@@ -2047,7 +2047,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(15, 29, 51, 0.86);
+      background: rgba(56, 22, 36, 0.86);
       backdrop-filter: blur(8px);
       z-index: 900;
       display: none;
@@ -2102,7 +2102,7 @@
     .drive-modal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 29, 51, 0.82);
+      background: rgba(56, 22, 36, 0.82);
       z-index: 950;
       display: none;
       align-items: center;
@@ -2224,7 +2224,7 @@
         border: 3px solid #FFFFFF;
         border-radius: 24px;
         padding: 12px;
-        box-shadow: 0 22px 48px rgba(20, 34, 56, 0.28);
+        box-shadow: 0 22px 48px rgba(68, 28, 44, 0.28);
         z-index: 600;
         display: none;
       }
@@ -2275,8 +2275,8 @@
       gap: 10px;
       padding: 28px;
       background:
-        repeating-linear-gradient(-45deg, rgba(139, 196, 245, 0.08), rgba(139, 196, 245, 0.08) 12px, transparent 12px, transparent 24px),
-        #F4F9FF;
+        repeating-linear-gradient(-45deg, rgba(244, 151, 184, 0.08), rgba(244, 151, 184, 0.08) 12px, transparent 12px, transparent 24px),
+        #FFF4F8;
       color: var(--cobalt-700);
     }
     .drive-placeholder code {
@@ -2297,7 +2297,7 @@
       gap: 6px;
       padding: 16px;
       text-align: center;
-      background: linear-gradient(135deg, #EEF6FF 0%, #FFFDF5 100%);
+      background: linear-gradient(135deg, #FFF0F5 0%, #FFFDF5 100%);
       border-bottom: 1px dashed var(--sky-200);
       color: var(--cobalt-600);
       font-family: var(--font-display);
@@ -2327,7 +2327,7 @@
   <div class="ambient-layer" aria-hidden="true">
     <svg class="ambient-sparkle" style="top:12%;left:4%;width:24px;--dur:6.4s" viewBox="0 0 24 24"><path fill="#FFFDF5" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/></svg>
     <svg class="ambient-sparkle" style="top:28%;right:5%;width:28px;--dur:7.2s;--delay:1s" viewBox="0 0 24 24"><path fill="#FCEBA2" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/></svg>
-    <svg class="ambient-sparkle" style="top:64%;left:3%;width:20px;--dur:5.9s;--delay:2s" viewBox="0 0 24 24"><path fill="#8BC4F5" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/></svg>
+    <svg class="ambient-sparkle" style="top:64%;left:3%;width:20px;--dur:5.9s;--delay:2s" viewBox="0 0 24 24"><path fill="#F497B8" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/></svg>
     <svg class="ambient-sparkle" style="top:78%;right:7%;width:22px;--dur:8.1s;--delay:0.5s" viewBox="0 0 24 24"><path fill="#FFFDF5" d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1Z"/></svg>
   </div>
 
@@ -2380,23 +2380,23 @@
     <section class="tab-page is-active" id="page-trang-chu" data-page="trang-chu">
       <div class="cover-stage">
         <div class="cover-card">
-          <svg class="cover-bg-star" style="top:26px;left:11%;width:44px;--dur:5.8s" viewBox="0 0 24 24"><path fill="#95C2F7" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
+          <svg class="cover-bg-star" style="top:26px;left:11%;width:44px;--dur:5.8s" viewBox="0 0 24 24"><path fill="#F5A0C0" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
           <svg class="cover-bg-star" style="bottom:52px;left:8%;width:32px;--dur:6.8s;--delay:0.8s" viewBox="0 0 24 24"><path fill="#F8D86A" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
           <svg class="cover-bg-star" style="top:38px;right:10%;width:36px;--dur:7.2s;--delay:1.2s" viewBox="0 0 24 24"><path fill="#F6B2C8" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
-          <svg class="cover-bg-star" style="top:54%;right:6%;width:48px;--dur:6.2s;--delay:0.4s" viewBox="0 0 24 24"><path fill="#A6CBFA" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
+          <svg class="cover-bg-star" style="top:54%;right:6%;width:48px;--dur:6.2s;--delay:0.4s" viewBox="0 0 24 24"><path fill="#F8B4CD" d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6Z"/></svg>
 
           <img src="assets/sticker_bow.png" alt="" class="sticker float-a hide-mobile" style="width:110px;top:-42px;left:32px;--r:-12deg;" />
           <img src="assets/sticker_cloud.png" alt="" class="sticker float-c hide-mobile" style="width:142px;bottom:-38px;left:-32px;--r:-3deg;" />
 
           <h1 class="cover-wordmark" aria-label="Portfolio">
-            <span class="cover-letter" style="--lc:#5CA6F7;--lr:-4deg;--ld:0s">P</span>
+            <span class="cover-letter" style="--lc:#EB6E9B;--lr:-4deg;--ld:0s">P</span>
             <img src="assets/sticker_puffy_star.png" alt="O" class="cover-star-o" id="coverStarO" title="Bấm vào ngôi sao nha!" />
             <span class="cover-letter" style="--lc:#F6A5BC;--lr:3deg;--ld:0.25s">R</span>
             <span class="cover-letter" style="--lc:#F7D55C;--lr:-3deg;--ld:0.5s">T</span>
             <span class="cover-letter" style="--lc:#F297B8;--lr:4deg;--ld:0.75s">F</span>
-            <span class="cover-letter" style="--lc:#5CA6F7;--lr:-2deg;--ld:1s">O</span>
+            <span class="cover-letter" style="--lc:#EB6E9B;--lr:-2deg;--ld:1s">O</span>
             <span class="cover-letter" style="--lc:#F6A5BC;--lr:3deg;--ld:1.25s">L</span>
-            <span class="cover-letter" style="--lc:#9ABEF8;--lr:-3deg;--ld:1.5s">I</span>
+            <span class="cover-letter" style="--lc:#F4A3C4;--lr:-3deg;--ld:1.5s">I</span>
             <span class="cover-letter" style="--lc:#F297B8;--lr:4deg;--ld:1.75s">O</span>
           </h1>
 
@@ -2484,7 +2484,7 @@
               <strong style="color:var(--cobalt-700);">Ngắn hạn (trong năm học này)</strong>
               <p style="font-size:0.88rem;color:var(--text-muted);margin-top:2px;">[Điền mục tiêu ngắn hạn của bạn...]</p>
             </div>
-            <div class="soft-note" style="padding:13px 16px;background:linear-gradient(135deg,#ECF6FF,#FFFDF8);border-color:var(--sky-200);">
+            <div class="soft-note" style="padding:13px 16px;background:linear-gradient(135deg,#FFECF3,#FFFDF8);border-color:var(--sky-200);">
               <strong style="color:var(--cobalt-700);">Trung hạn (trong quá trình học đại học)</strong>
               <p style="font-size:0.88rem;color:var(--text-muted);margin-top:2px;">[Điền mục tiêu trung hạn của bạn...]</p>
             </div>
@@ -2579,7 +2579,7 @@
         </article>
 
         <article class="project-card reveal" data-nav="bai-2">
-          <div class="project-thumb" style="background:linear-gradient(135deg,#1D4D8C,#4D8AD2);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#A8335E,#EC8EB1);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;">
             <div style="color:#FFFDF7;">
               <div style="font-size:2.4rem;margin-bottom:6px;">🔎📚</div>
               <div style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">[Chủ đề nghiên cứu Bài 2]</div>
@@ -2703,7 +2703,7 @@
           <div class="b1-tree-panel">
             <div class="b1-win-bar"><span>📁 File Explorer (mô phỏng)</span><span id="b1StepCounter" style="font-size:0.78rem;opacity:0.85;">Bước 1/12</span></div>
             <div id="b1TreeView"></div>
-            <div style="margin-top:14px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.2);font-size:0.76rem;color:#C8DCF5;">
+            <div style="margin-top:14px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.2);font-size:0.76rem;color:#F9D0DE;">
               <div>🟢 Tạo mới / Khôi phục &nbsp; 🟡 Đổi tên / Sao chép &nbsp; 🔴 Xóa</div>
             </div>
           </div>
@@ -2795,7 +2795,7 @@
 
         <div class="cobalt-card">
           <h3 class="display-title" style="color:#FFFDF7;font-size:1.25rem;margin-bottom:10px;">⚙️ Gợi ý toán tử tìm kiếm nâng cao</h3>
-          <p style="font-size:0.88rem;color:#E6F1FC;margin-bottom:12px;">[Sửa mảng <code>B2_OPERATORS</code> trong script để thay bằng các câu truy vấn thực tế bạn đã dùng:]</p>
+          <p style="font-size:0.88rem;color:#FFE7F0;margin-bottom:12px;">[Sửa mảng <code>B2_OPERATORS</code> trong script để thay bằng các câu truy vấn thực tế bạn đã dùng:]</p>
           <div style="display:grid;gap:8px;" id="b2Operators"></div>
         </div>
       </div>
@@ -2824,7 +2824,7 @@
           <div>
             <strong style="font-size:0.84rem;color:var(--cobalt-700);display:block;margin-bottom:8px;">Theo mức độ tin cậy</strong>
             <div class="bar-row"><span>Rất cao (10/10)</span><div class="bar-track"><div class="bar-fill" data-width="30" style="background:linear-gradient(90deg,#3E8E63,#1F613D);"></div></div><strong>[a nguồn]</strong></div>
-            <div class="bar-row"><span>Tốt (8/10)</span><div class="bar-track"><div class="bar-fill" data-width="50" style="background:linear-gradient(90deg,#5DA4E8,#23579C);"></div></div><strong>[b nguồn]</strong></div>
+            <div class="bar-row"><span>Tốt (8/10)</span><div class="bar-track"><div class="bar-fill" data-width="50" style="background:linear-gradient(90deg,#E86E9A,#BD3E6C);"></div></div><strong>[b nguồn]</strong></div>
             <div class="bar-row"><span>Cần xác minh</span><div class="bar-track"><div class="bar-fill" data-width="20" style="background:linear-gradient(90deg,#F1C15A,#C97A18);"></div></div><strong>[c nguồn]</strong></div>
           </div>
         </div>
@@ -2855,7 +2855,7 @@
 
       <div class="grid-3 section-gap reveal">
         <div class="cream-card" style="border-top:5px solid #2F7D52;"><h3 class="display-title" style="font-size:1.1rem;color:#1F613D;margin-bottom:8px;">🟢 Nhóm độ tin cậy cao</h3><p style="font-size:0.89rem;color:var(--text-muted);">[Nhận xét chung về nhóm tài liệu uy tín nhất của bạn...]</p></div>
-        <div class="cream-card" style="border-top:5px solid #2E6CB8;"><h3 class="display-title" style="font-size:1.1rem;color:var(--cobalt-700);margin-bottom:8px;">🔵 Nhóm độ tin cậy khá cao</h3><p style="font-size:0.89rem;color:var(--text-muted);">[Nhận xét ưu/nhược điểm của nhóm nguồn cập nhật sự kiện...]</p></div>
+        <div class="cream-card" style="border-top:5px solid #C84B79;"><h3 class="display-title" style="font-size:1.1rem;color:var(--cobalt-700);margin-bottom:8px;">🔵 Nhóm độ tin cậy khá cao</h3><p style="font-size:0.89rem;color:var(--text-muted);">[Nhận xét ưu/nhược điểm của nhóm nguồn cập nhật sự kiện...]</p></div>
         <div class="cream-card" style="border-top:5px solid #C97A18;"><h3 class="display-title" style="font-size:1.1rem;color:#9A5A0F;margin-bottom:8px;">🟡 Nhóm cần dùng có chọn lọc</h3><p style="font-size:0.89rem;color:var(--text-muted);">[Lưu ý khi sử dụng các nguồn cũ hoặc cần xác minh thêm...]</p></div>
       </div>
       
@@ -2945,7 +2945,7 @@
         </div>
         <div class="cobalt-card">
           <h3 class="display-title" style="color:#FFFDF7;font-size:1.22rem;margin-bottom:12px;">✨ Các nguyên tắc viết Prompt bạn rút ra</h3>
-          <ol style="padding-left:20px;display:grid;gap:7px;font-size:0.89rem;color:#F0F6FF;">
+          <ol style="padding-left:20px;display:grid;gap:7px;font-size:0.89rem;color:#FFF0F5;">
             <li>[Nguyên tắc 1: Xác định rõ nhiệm vụ và mục tiêu]</li>
             <li>[Nguyên tắc 2: Cung cấp bối cảnh và đối tượng đọc]</li>
             <li>[Nguyên tắc 3: Quy định cấu trúc và độ dài đầu ra]</li>
@@ -3068,7 +3068,7 @@
       <div class="grid-2 section-gap reveal">
         <div class="cream-card">
           <div class="section-heading" style="margin-bottom:10px;"><h2><span class="heading-dot"></span>Cấu trúc cây thư mục nhóm (Drive)</h2></div>
-          <div style="background:#1B2C44;color:#EAF3FF;border-radius:18px;padding:16px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.8rem;line-height:1.8;overflow-x:auto;">
+          <div style="background:#442131;color:#FFEAF2;border-radius:18px;padding:16px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.8rem;line-height:1.8;overflow-x:auto;">
             <div>📁 <strong>My Drive / [TÊN DỰ ÁN NHÓM]</strong></div>
             <div>├── 📁 01. [Tài liệu tham khảo]/</div>
             <div>│&nbsp;&nbsp; └── 📁 01.1_[Thư mục con]/</div>
@@ -3139,13 +3139,13 @@
           <div>
             <h3 class="display-title" style="color:#FFFDF7;font-size:1.3rem;margin-bottom:10px;">📊 Chấm điểm trải nghiệm 4 công cụ</h3>
             <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 1]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#7AD6A1);"></div></div><strong>[x/10]</strong></div>
-            <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 2]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#8BC4F5);"></div></div><strong>[x/10]</strong></div>
-            <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 3]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#8BC4F5);"></div></div><strong>[x/10]</strong></div>
+            <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 2]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#F497B8);"></div></div><strong>[x/10]</strong></div>
+            <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 3]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#F497B8);"></div></div><strong>[x/10]</strong></div>
             <div class="bar-row" style="color:#FFFDF7;"><span>[Công cụ 4]</span><div class="bar-track" style="background:rgba(255,255,255,0.2);"><div class="bar-fill" data-width="80" style="background:linear-gradient(90deg,#FCEBA2,#E3B786);"></div></div><strong>[x/10]</strong></div>
           </div>
           <div style="background:rgba(255,253,247,0.12);border-radius:18px;padding:18px;">
             <strong style="color:var(--cream-200);display:block;margin-bottom:8px;">Bài học rút ra sau dự án nhóm:</strong>
-            <ol style="padding-left:18px;display:grid;gap:7px;font-size:0.89rem;color:#F0F6FF;">
+            <ol style="padding-left:18px;display:grid;gap:7px;font-size:0.89rem;color:#FFF0F5;">
               <li>[Bài học 1...]</li>
               <li>[Bài học 2...]</li>
               <li>[Bài học 3...]</li>
@@ -3224,9 +3224,9 @@
       <div class="cream-card section-gap reveal">
         <div class="section-heading"><h2><span class="heading-dot"></span>3 trụ cột nội dung chính</h2><span class="chip green">Bấm vào từng thẻ để xem chi tiết</span></div>
         <div class="triad-grid" id="b5Triad">
-          <button class="triad-card is-active" data-tri="0"><div style="font-size:2rem;margin-bottom:6px;">🧩</div><strong style="color:#8F4F24;font-family:var(--font-display);font-size:1.1rem;">[Trụ cột 1]</strong><small style="display:block;color:var(--text-muted);">[Phụ đề ngắn]</small></button>
+          <button class="triad-card is-active" data-tri="0"><div style="font-size:2rem;margin-bottom:6px;">🧩</div><strong style="color:#A8335E;font-family:var(--font-display);font-size:1.1rem;">[Trụ cột 1]</strong><small style="display:block;color:var(--text-muted);">[Phụ đề ngắn]</small></button>
           <button class="triad-card" data-tri="1"><div style="font-size:2rem;margin-bottom:6px;">💡</div><strong style="color:#2E7A52;font-family:var(--font-display);font-size:1.1rem;">[Trụ cột 2]</strong><small style="display:block;color:var(--text-muted);">[Phụ đề ngắn]</small></button>
-          <button class="triad-card" data-tri="2"><div style="font-size:2rem;margin-bottom:6px;">🌿</div><strong style="color:#236578;font-family:var(--font-display);font-size:1.1rem;">[Trụ cột 3]</strong><small style="display:block;color:var(--text-muted);">[Phụ đề ngắn]</small></button>
+          <button class="triad-card" data-tri="2"><div style="font-size:2rem;margin-bottom:6px;">🌿</div><strong style="color:#9E3B62;font-family:var(--font-display);font-size:1.1rem;">[Trụ cột 3]</strong><small style="display:block;color:var(--text-muted);">[Phụ đề ngắn]</small></button>
         </div>
         <div id="b5TriadDetail" class="soft-note" style="margin-top:14px;background:linear-gradient(135deg,#EDF7F0,#FFFDF8);border-color:#A8DCBC;"></div>
       </div>
@@ -3442,12 +3442,12 @@
       <div class="cobalt-card section-gap reveal">
         <h2 class="display-title" style="color:#FFFDF7;font-size:1.45rem;margin-bottom:16px;">🌟 Những kiến thức &amp; kỹ năng quan trọng nhất</h2>
         <div class="grid-3">
-          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">1. [Kỹ năng 1]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
-          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">2. [Kỹ năng 2]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
-          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">3. [Kỹ năng 3]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
-          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">4. [Kỹ năng 4]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
-          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">5. [Kỹ năng 5]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
-          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">6. [Kỹ năng 6]</strong><p style="font-size:0.89rem;color:#F0F6FF;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">1. [Kỹ năng 1]</strong><p style="font-size:0.89rem;color:#FFF0F5;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">2. [Kỹ năng 2]</strong><p style="font-size:0.89rem;color:#FFF0F5;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">3. [Kỹ năng 3]</strong><p style="font-size:0.89rem;color:#FFF0F5;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">4. [Kỹ năng 4]</strong><p style="font-size:0.89rem;color:#FFF0F5;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">5. [Kỹ năng 5]</strong><p style="font-size:0.89rem;color:#FFF0F5;">[Mô tả ngắn...]</p></div>
+          <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:18px;padding:16px;"><strong style="color:var(--cream-200);display:block;margin-bottom:6px;">6. [Kỹ năng 6]</strong><p style="font-size:0.89rem;color:#FFF0F5;">[Mô tả ngắn...]</p></div>
         </div>
       </div>
 
@@ -3488,7 +3488,7 @@
         </div>
       </div>
 
-      <div class="cream-card section-gap reveal" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center;text-align:left;background:linear-gradient(135deg,#DCEFFD 0%,#FFF8DF 100%);">
+      <div class="cream-card section-gap reveal" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center;text-align:left;background:linear-gradient(135deg,#FFE2EC 0%,#FFF8DF 100%);">
         <div class="polaroid" style="width:180px;--tilt:-3deg;padding:9px 9px 22px;">
           <img src="assets/washi_3.png" alt="" class="washi-tape" style="width:86px;top:-13px;left:50%;transform:translateX(-50%) rotate(2deg);" />
           <img src="avt.jpg" alt="[Họ và tên]" />
@@ -3689,7 +3689,7 @@
     function burstStars(x, y, count = 7) {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const icons = ['✦', '★', '✧', '♡', '•'];
-      const colors = ['#5DA4E8', '#F6DC74', '#23579C', '#D8B792', '#8BC4F5'];
+      const colors = ['#E86E9A', '#F6DC74', '#BD3E6C', '#F8B4CD', '#FCEBA2'];
       for (let i = 0; i < count; i++) {
         const s = document.createElement('span');
         s.className = 'burst-star';
@@ -3984,7 +3984,7 @@
     ).join('');
     document.getElementById('b2Operators').innerHTML = B2_OPERATORS.map(op => `
       <div style="background:rgba(255,253,247,0.12);border:1.5px solid rgba(255,253,247,0.28);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div><strong style="color:var(--cream-200);font-size:0.82rem;display:block;">${op.label}</strong><code style="font-size:0.78rem;color:#F0F6FF;word-break:break-word;">${op.q}</code></div>
+        <div><strong style="color:var(--cream-200);font-size:0.82rem;display:block;">${op.label}</strong><code style="font-size:0.78rem;color:#FFF0F5;word-break:break-word;">${op.q}</code></div>
         <button class="btn btn-cream btn-sm" data-copy="${op.q.replace(/"/g,'&quot;')}">Chép</button>
       </div>
     `).join('');
@@ -4004,7 +4004,7 @@
       else list.sort((a,b) => a.id - b.id);
       document.getElementById('b2CountBadge').textContent = `Hiển thị ${list.length} / ${B2_SOURCES.length} nguồn`;
       document.getElementById('b2SourceList').innerHTML = list.map(s => {
-        const color = s.score >= 10 ? '#2E8A56' : s.score >= 8 ? '#2E6CB8' : '#C97A18';
+        const color = s.score >= 10 ? '#2E8A56' : s.score >= 8 ? '#C84B79' : '#C97A18';
         const tagCls = s.type.includes('Bài báo') ? '' : s.type.includes('Sách') ? 'kraft' : 'green';
         return `
           <div class="source-card" data-source="${s.id}">
@@ -4167,7 +4167,7 @@
     function renderB6Prompt(i) {
       const p = B6_PROMPTS[i];
       document.getElementById('b6PromptPanel').innerHTML = `
-        <div class="soft-note" style="background:#F7FAFF;border-color:var(--sky-200);">
+        <div class="soft-note" style="background:#FFF5F9;border-color:var(--sky-200);">
           <strong style="color:var(--cobalt-700);font-size:1rem;display:block;margin-bottom:8px;">${p.title}</strong>
           <div class="prompt-box" style="margin-bottom:10px;">${p.prompt}</div>
           <p style="font-size:0.9rem;color:var(--text-main);"><strong>Kết quả đầu ra &amp; đánh giá:</strong> ${p.out}</p>

@@ -1,6 +1,6 @@
 # Portfolio Sample Template
 
-Đây là bản mẫu đã **xóa trắng toàn bộ thông tin cá nhân, link báo cáo và nội dung bài tập riêng** để bạn (hoặc người khác) dễ dàng tùy biến lại thành Digital Portfolio mới.
+Đây là bản mẫu **tông hồng pastel (Strawberry Milk)** đã **xóa trắng toàn bộ thông tin cá nhân, link báo cáo và nội dung bài tập riêng** để bạn (hoặc người khác) dễ dàng tùy biến lại thành Digital Portfolio mới.
 
 ## Cấu trúc thư mục
 
